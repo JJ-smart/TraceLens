@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="534" viewBox="0 0 1060 534" role="img" aria-labelledby="title desc">
+<title id="title">TraceLens 系统架构</title><desc id="desc">本地 Python SDK 采集两版输出和执行行，工作台导入 JSON 调用 FastAPI，对比结果保存到 SQLite。另一条独立路径从 Git 历史生成离线验证报告，两条路径共用排序算法。</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7085a5"/></marker>
+<style>text{font-family:Inter,Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#152944;font-size:18px;font-weight:600}.s{font-size:15px;fill:#536887;font-weight:400}.k{font:600 14px monospace;fill:#415ccc;letter-spacing:1px}.box{fill:white;stroke:#cfd9e8}.ar{fill:none;stroke:#7085a5;stroke-width:2;marker-end:url(#arrow)}</style></defs>
+<rect width="1060" height="534" rx="18" fill="#f3f6fc"/>
+<text x="34" y="44" style="font-size:24px">TraceLens</text><text x="180" y="43" class="s">运行时诊断与离线评测</text>
+<text x="34" y="89" class="k">01 / 本机工作台</text><text x="530" y="89" class="k">02 / 独立验证</text>
+<g class="box"><rect x="34" y="107" width="198" height="88" rx="12"/><rect x="278" y="107" width="206" height="88" rx="12"/><rect x="278" y="247" width="206" height="88" rx="12"/><rect x="34" y="247" width="198" height="88" rx="12"/><rect x="530" y="107" width="220" height="88" rx="12"/><rect x="530" y="247" width="220" height="88" rx="12"/><rect x="800" y="107" width="225" height="88" rx="12"/><rect x="800" y="247" width="225" height="88" rx="12"/></g>
+<g text-anchor="middle">
+<text x="133" y="144">Python SDK</text><text x="133" y="171" class="s">配对结果 · 执行行 · 调用点</text>
+<text x="381" y="144">React 工作台</text><text x="381" y="171" class="s">导入 JSON · 回放与对照</text>
+<text x="381" y="284">FastAPI</text><text x="381" y="311" class="s">校验 · 判分 · 本机分析</text>
+<text x="133" y="284">SQLite</text><text x="133" y="311" class="s">保存与恢复运行快照</text>
+<text x="640" y="144">Git 历史</text><text x="640" y="171" class="s">历史版 · 故障版 · 修复版</text>
+<text x="640" y="284">pytest 回放</text><text x="640" y="311" class="s">采集覆盖、失败文本和调用边</text>
+<text x="912" y="144">评测与复盘</text><text x="912" y="171" class="s">工作台 · 离线报告 · CSV</text>
+<text x="912" y="284">对照真实补丁</text><text x="912" y="311" class="s">计算 Top-k 和 MRR</text>
+</g>
+<rect x="278" y="397" width="747" height="102" rx="14" fill="#172b49"/>
+<text x="305" y="437" style="fill:#fff;font-size:20px">共用 Python 排序器</text><text x="305" y="469" style="fill:#c4d5f2;font-weight:400;font-size:16px">覆盖率与版本差异　＋　失败词项匹配　＋　动态调用图与异常栈</text>
+<text x="53" y="435" class="s">修复位置只用于验收</text><text x="53" y="460" class="s">评分时不读取补丁标签</text>
+<path class="ar" d="M232 151H274"/>
+<path class="ar" d="M381 195V243"/>
+<path class="ar" d="M278 291H236"/>
+<path class="ar" d="M381 335V393"/>
+<path class="ar" d="M640 195V243"/>
+<path class="ar" d="M640 335V393"/>
+<path class="ar" d="M912 397V339"/>
+<path class="ar" d="M912 247V199"/>
+<path class="ar" d="M403 247V199"/>
+<path class="ar" d="M232 312H274"/>
+<path class="ar" d="M403 397V339"/>
+</svg>

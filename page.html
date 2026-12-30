@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraceLens · 教务助手回归实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#142b40;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}main,header>div{width:min(1150px,94%);margin:auto}header{background:#10273a;color:white}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{padding:16px 0}header b{font-size:22px;letter-spacing:-.6px}header b:before{content:"◈ ";color:#67e1bf}header span,small{font-size:13px}header span{color:#abe7d9}main{padding:26px 0 40px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,32px);letter-spacing:-1px}h2{font-size:19px}small,p{color:#536b80}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #d7e0ea;background:white;border-radius:9px;padding:8px 12px}button:hover,select:hover{border-color:#157d75}button:focus-visible{outline:3px solid #f5b841}section,aside,article{background:white;border:1px solid #dfe6ec;border-radius:16px;padding:20px;min-width:0}section{margin:20px 0}.versions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.versions button{text-align:left;display:grid;gap:6px;padding:12px}.versions button[aria-pressed=true]{border-color:#007967;background:#e9f8f5;box-shadow:0 0 0 1px #007967}.versions strong{font-size:24px;font-variant-numeric:tabular-nums}.rail{height:6px;border-radius:8px;background:#dfe6ee;overflow:hidden}.rail i{display:block;background:#0d9381;height:100%}.grid{display:grid;grid-template-columns:34% 1fr;gap:16px;align-items:start}aside{padding:14px}#items{margin-top:10px}#items button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid transparent;padding:10px 8px;text-align:left}#items button[aria-pressed=true]{background:#edf2fc;border-color:#b5c8e6}em{font-size:12px;font-style:normal;background:#eef2f7;color:#415973;border-radius:6px;white-space:nowrap;padding:3px 7px}.good{color:#00664f;background:#e3f7ee}.bad{color:#ab3729;background:#fff0e9}code{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}.note{padding:13px 15px;background:#eef5fb;border-radius:10px;margin:14px 0}.step{display:grid;grid-template-columns:minmax(90px,1fr) 1.1fr 1.1fr;gap:7px;padding:11px 0;border-bottom:1px solid #e4eaf0;align-items:center;font-size:14px;overflow-wrap:anywhere}.step>b{font-weight:500;color:#47617a}.step span{font-variant-numeric:tabular-nums}.step span:last-child{font-weight:600}.step.head{font-size:13px;color:#4b627a}summary{cursor:pointer;font-weight:600;padding:13px 0 6px}details p{font-size:14px;margin:6px 0}#calls{font-size:14px;line-height:1.9}a{color:#146d73}footer{margin-top:16px;font-size:13px;color:#536b80}.muted{font-size:13px;color:#597183}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.versions{grid-template-columns:repeat(2,1fr)}section,article{padding:14px}#items{display:grid;grid-template-columns:1fr 1fr;gap:4px}#items button{font-size:13px;padding:8px 3px;flex-wrap:wrap}.step{font-size:13px;grid-template-columns:78px 1fr 1fr}header span{font-size:12px}}
+</style>
+<header><div><b>TraceLens</b><span><span id='mode'>离线快照</span>　/　academic-agent　/　实验 01</span></div></header>
+<main>
+<h1>哪个版本把“四点一刻”改错了？</h1>
+<p>固定模型输出，对比同一批查询在不同代码版本中的处理结果。</p>
+<section><div class="row"><h2>版本对比</h2><label>对照版本　<select id="base"></select></label></div>
+<div class="versions" id="versions"></div><div class="row"><div id="summary" aria-live="polite"></div><small>点选上方版本卡查看变化</small></div></section>
+<div class="grid"><aside><div class="row"><h2>测试问题</h2><select id="filter" aria-label="筛选问题"><option>全部</option><option>退步</option><option>改善</option><option>未通过</option></select></div><div id="items"></div></aside>
+<article><div id="diff" class="note" hidden></div><div id="case" aria-live="polite"></div>
+<details open><summary>代码证据与调用路径</summary><div id="calls"></div></details>
+<details><summary>三个工具分别看到了什么？</summary>
+<p>GitNexus 从新版源码索引找到了 route_llm 对 route 和 _merge_slots 的调用。静态关系仅说明可能调用。上面列的是回放中实际捕获的部分函数。</p>
+<p>Phoenix 中的 TraceLens 项目收录了离线重建的 40 条轨迹。每条包括预设模型参数和可用的规则、合并结果，不可据此测真实性能。</p>
+<p>AgentDebugX 对 Q03 新版记录给出了环境错误推测。我们在最后一步加入参数不匹配的信号，它没有自动识别解析错误。可用同义表达 Q02 和试验版复测核实。</p></details></article></div>
+<footer>10 条人工设计的边界用例 · 源码 74fddf8 / 3948458 · 试验补丁只作用于临时副本。通过条件为工具名、参数和缺失字段均与预期相同。结果仅适用于这批用例。　<a href="evidence/results.json">回放记录</a>　<a href="README.md">实验说明</a></footer>
+</main>
+<script>
+const data=__RESULTS__, $=id=>document.getElementById(id),keys=['before','after','trial','refined'],names=['原版','规则优先版','修正一','修正二'],labels=['74fddf8','3948458','支持一刻、三刻','再处理中文分钟和改口'];
+let a=0,b=1,sel='Q03';
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function result(c){if(server?.has(c.id))return server.get(c.id).status;const x=c[keys[a]].ok,y=c[keys[b]].ok;return x?(y?'保持正确':'退步'):(y?'改善':'仍有错误')}
+function badge(v){return '<em class="'+(v==='改善'||v==='通过'?'good':v==='保持正确'?'':'bad')+'">'+v+'</em>'}
+function time(t){return t?(t.start||'未指定')+(t.end?' – '+t.end:''):'未执行'}
+let server=null, serial=0;
+const live=location.protocol!=='file:';
+if(live){
+ const link=document.createElement('a');
+ link.href='/runs';link.textContent='导入与历史记录 →';link.style.color='#93f4db';
+ document.querySelector('header>div').append(link);
+}
+async function refresh(){
+  const id=++serial;
+  server=null;
+  show();
+  if(!live)return;
+  $('mode').textContent='正在对比';
+  try{
+    const cases=data.cases.map(c=>({id:c.id,expected:c.expected,baseline:c[keys[a]],candidate:c[keys[b]]}));
+    const res=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cases})});
+    if(!res.ok)throw Error(res.status);
+    const output=await res.json();
+    if(id!==serial)return;
+    server=new Map(output.cases.map(r=>[r.id,r]));
+    $('mode').textContent='FastAPI 已核对';
+    show();
+  }catch(e){if(id===serial)$('mode').textContent='接口不可用 · 已显示快照'}
+}
+function show(){
+const C=data.cases;
+$('versions').innerHTML=keys.map((k,i)=>{let n=C.filter(c=>c[k].ok).length;return '<button aria-pressed="'+(b===i)+'" data-idx="'+i+'">'+names[i]+'<strong>'+n+' / '+C.length+'</strong><div class="rail"><i style="width:'+n/C.length*100+'%"></i></div><small>'+labels[i]+'</small></button>'}).join('');
+$('summary').innerHTML=names[a]+' → '+names[b]+'　'+['改善','退步','保持正确','仍有错误'].map(t=>badge(t)+' '+C.filter(c=>result(c)===t).length).join('　');
+let f=$('filter').value,all=C.filter(c=>f==='全部'||(f==='未通过'?!c[keys[b]].ok:f===result(c)));
+const c=all.find(r=>r.id===sel)||all[0];
+if(c)sel=c.id;
+$('items').innerHTML=all.map(r=>'<button data-id="'+esc(r.id)+'" aria-pressed="'+(r.id===sel)+'"><span>'+esc(r.id+'  '+r.label)+'</span>'+badge(result(r))+'</button>').join('')||'没有符合条件的问题';
+$('diff').hidden=!server||!c;
+if(c&&server){
+ const d=server.get(c.id).first_difference;
+ const fmt=v=>v===null?'未执行':JSON.stringify(v);
+ $('diff').textContent=d?'首个观测差异 · '+d.stage+'　'+fmt(d.before)+' → '+fmt(d.after)+'。这只说明从此处开始不同，是否出错要看最终参数。':'两版在所记录的步骤中没有差异。';
+ $('diff').style.overflowWrap='anywhere';
+}
+if(!c){$('case').textContent='请切换筛选条件';$('calls').textContent='';return}
+const x=c[keys[a]],y=c[keys[b]];
+function row(k,l,r){return '<div class="step"><b>'+k+'</b><span>'+esc(l)+'</span><span>'+esc(r)+'</span></div>'}
+$('case').innerHTML='<small>'+esc(sel)+'　/　'+esc(c.label)+'</small><h2>'+esc(c.question)+'</h2><div class="note">预期查询时间　<b>'+time(c.expected.args)+'</b>　<span class="muted">周三 · query_schedule</span></div>'+row('处理步骤',names[a],names[b])+row('模型预设',time(c.model),time(c.model))+row('规则匹配',x.trace.match||'—',y.trace.match||'—')+row('规则时间',time(x.trace.rule),time(y.trace.rule))+row('最终参数',time(x.args),time(y.args))+'<div class="step"><b>核对结果</b><span>'+badge(x.ok?'通过':'失败')+'</span><span>'+badge(y.ok?'通过':'失败')+'</span></div><p style="margin-top:12px">'+esc(y.note||'该版本没有记录补全或覆盖提示。')+'</p>';
+$('calls').innerHTML='<small>'+names[b]+' · 选定函数的进入顺序</small><br><code>'+y.trace.calls.map(t=>esc(t.name)+' ('+t.line+')').join(' → ')+'</code><div class="note">'+esc(({Q03:'原规则只提取到“四点”。合并时规则覆盖了模型的 16:15。修正一把“一刻”也纳入解析。',Q05:'三刻等于 45 分钟。修正一同时扩展了匹配和分钟转换。',Q08:'修正二把“十五分”规范为“15分”，再走原规则。',Q09:'原规则选择第一段时间。修正二只在两段之间有明确改口词时取后一段。',Q01:'模型只提取了星期三。新版从“下午”补上 12:00 至 18:00。',Q07:'项目规定下午是 12:00 至 18:00。预设模型把时段缩窄了。'})[sel]||'这条对照样例用于检查修正是否破坏原有行为。')+'</div><small>新版源码位置</small><br><code>timeparse.py:80　→　router.py:242–245　→　llm_router.py:203–204</code>';
+}
+$('base').innerHTML=names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('');
+$('base').onchange=e=>{a=+e.target.value;refresh()};$('versions').onclick=e=>{let t=e.target.closest('button');if(t){b=+t.dataset.idx;refresh()}};
+$('filter').onchange=show;$('items').onclick=e=>{let t=e.target.closest('button');if(t){sel=t.dataset.id;show()}};refresh();
+</script></html>

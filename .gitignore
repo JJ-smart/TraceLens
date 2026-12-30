@@ -1,0 +1,6 @@
+local/
+.venv/
+.env
+__pycache__/
+*.sqlite
+frontend/node_modules/

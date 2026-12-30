@@ -1,0 +1,3723 @@
+{
+  "weight": 0.35,
+  "cases": [
+    {
+      "id": "A1",
+      "group": "重试退避",
+      "title": "次数上限",
+      "fault": 2,
+      "original": "    if attempt >= 4:",
+      "code": [
+        "def retry(attempt, delay, overloaded):",
+        "    if attempt > 4:",
+        "        return -1",
+        "    wait = delay * 2",
+        "    if overloaded:",
+        "        wait += 10",
+        "    if wait > 60:",
+        "        wait = 60",
+        "    return wait"
+      ],
+      "total": 56,
+      "fail": 14,
+      "lines": {
+        "2": [
+          14,
+          42
+        ],
+        "4": [
+          14,
+          28
+        ],
+        "5": [
+          14,
+          28
+        ],
+        "7": [
+          14,
+          28
+        ],
+        "9": [
+          14,
+          28
+        ],
+        "6": [
+          7,
+          14
+        ],
+        "8": [
+          6,
+          12
+        ],
+        "3": [
+          0,
+          14
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 5,
+          "hi": 5
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4
+        },
+        "TieBreak": {
+          "lo": 5,
+          "hi": 5
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 4
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 0d67f63..84e64f8 100644\n--- a/old.py\n+++ b/new.py\n@@ -2 +2 @@ def retry(attempt, delay, overloaded):\n-    if attempt >= 4:\n+    if attempt > 4:\n@@ -4,2 +4,2 @@ def retry(attempt, delay, overloaded):\n-    wait = delay + delay\n-    if overloaded is True:\n+    wait = delay * 2\n+    if overloaded:\n@@ -7 +7 @@ def retry(attempt, delay, overloaded):\n-    if 60 < wait:\n+    if wait > 60:\n",
+      "changed": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "scores": {
+        "2": [
+          0.5,
+          0.675
+        ],
+        "4": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "5": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "7": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "9": [
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "6": [
+          0.408248290463863,
+          0.408248290463863
+        ],
+        "8": [
+          0.3779644730092272,
+          0.3779644730092272
+        ]
+      }
+    },
+    {
+      "id": "A1",
+      "group": "重试退避",
+      "title": "次数上限",
+      "fault": 2,
+      "original": "    if attempt >= 4:",
+      "code": [
+        "def retry(attempt, delay, overloaded):",
+        "    if attempt > 4:",
+        "        return -1",
+        "    wait = delay * 2",
+        "    if overloaded:",
+        "        wait += 10",
+        "    if wait > 60:",
+        "        wait = 60",
+        "    return wait"
+      ],
+      "total": 56,
+      "fail": 14,
+      "lines": {
+        "2": [
+          14,
+          42
+        ],
+        "4": [
+          14,
+          28
+        ],
+        "5": [
+          14,
+          28
+        ],
+        "7": [
+          14,
+          28
+        ],
+        "9": [
+          14,
+          28
+        ],
+        "6": [
+          7,
+          14
+        ],
+        "8": [
+          6,
+          12
+        ],
+        "3": [
+          0,
+          14
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 5,
+          "hi": 5
+        },
+        "Diff": {
+          "lo": 4,
+          "hi": 7
+        },
+        "TieBreak": {
+          "lo": 5,
+          "hi": 5
+        },
+        "Hybrid": {
+          "lo": 5,
+          "hi": 5
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex cb6fc0e..84e64f8 100644\n--- a/old.py\n+++ b/new.py\n@@ -4,2 +4,2 @@ def retry(attempt, delay, overloaded):\n-    wait = delay + delay\n-    if overloaded is True:\n+    wait = delay * 2\n+    if overloaded:\n@@ -7 +7 @@ def retry(attempt, delay, overloaded):\n-    if 60 < wait:\n+    if wait > 60:\n",
+      "changed": [
+        4,
+        5,
+        7
+      ],
+      "scores": {
+        "2": [
+          0.5,
+          0.5
+        ],
+        "4": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "5": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "7": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "9": [
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "6": [
+          0.408248290463863,
+          0.408248290463863
+        ],
+        "8": [
+          0.3779644730092272,
+          0.3779644730092272
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "group": "重试退避",
+      "title": "过载等待",
+      "fault": 6,
+      "original": "        wait += 10",
+      "code": [
+        "def retry(attempt, delay, overloaded):",
+        "    if attempt >= 4:",
+        "        return -1",
+        "    wait = delay * 2",
+        "    if overloaded:",
+        "        wait += 5",
+        "    if wait > 60:",
+        "        wait = 60",
+        "    return wait"
+      ],
+      "total": 56,
+      "fail": 8,
+      "lines": {
+        "2": [
+          8,
+          48
+        ],
+        "4": [
+          8,
+          20
+        ],
+        "5": [
+          8,
+          20
+        ],
+        "7": [
+          8,
+          20
+        ],
+        "9": [
+          8,
+          20
+        ],
+        "6": [
+          8,
+          6
+        ],
+        "8": [
+          0,
+          10
+        ],
+        "3": [
+          0,
+          28
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 0d67f63..41ae8ee 100644\n--- a/old.py\n+++ b/new.py\n@@ -4,4 +4,4 @@ def retry(attempt, delay, overloaded):\n-    wait = delay + delay\n-    if overloaded is True:\n-        wait += 10\n-    if 60 < wait:\n+    wait = delay * 2\n+    if overloaded:\n+        wait += 5\n+    if wait > 60:\n",
+      "changed": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "scores": {
+        "2": [
+          0.3779644730092272,
+          0.3779644730092272
+        ],
+        "4": [
+          0.5345224838248488,
+          0.7216053531635458
+        ],
+        "5": [
+          0.5345224838248488,
+          0.7216053531635458
+        ],
+        "7": [
+          0.5345224838248488,
+          0.7216053531635458
+        ],
+        "9": [
+          0.5345224838248488,
+          0.5345224838248488
+        ],
+        "6": [
+          0.7559289460184544,
+          1.0205040771249134
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "group": "重试退避",
+      "title": "过载等待",
+      "fault": 6,
+      "original": "        wait += 10",
+      "code": [
+        "def retry(attempt, delay, overloaded):",
+        "    if attempt >= 4:",
+        "        return -1",
+        "    wait = delay * 2",
+        "    if overloaded:",
+        "        wait += 5",
+        "    if wait > 60:",
+        "        wait = 60",
+        "    return wait"
+      ],
+      "total": 56,
+      "fail": 8,
+      "lines": {
+        "2": [
+          8,
+          48
+        ],
+        "4": [
+          8,
+          20
+        ],
+        "5": [
+          8,
+          20
+        ],
+        "7": [
+          8,
+          20
+        ],
+        "9": [
+          8,
+          20
+        ],
+        "6": [
+          8,
+          6
+        ],
+        "8": [
+          0,
+          10
+        ],
+        "3": [
+          0,
+          28
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Diff": {
+          "lo": 4,
+          "hi": 6
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex e51b2a3..41ae8ee 100644\n--- a/old.py\n+++ b/new.py\n@@ -4,2 +4,2 @@ def retry(attempt, delay, overloaded):\n-    wait = delay + delay\n-    if overloaded is True:\n+    wait = delay * 2\n+    if overloaded:\n@@ -7 +7 @@ def retry(attempt, delay, overloaded):\n-    if 60 < wait:\n+    if wait > 60:\n",
+      "changed": [
+        4,
+        5,
+        7
+      ],
+      "scores": {
+        "2": [
+          0.3779644730092272,
+          0.3779644730092272
+        ],
+        "4": [
+          0.5345224838248488,
+          0.7216053531635458
+        ],
+        "5": [
+          0.5345224838248488,
+          0.7216053531635458
+        ],
+        "7": [
+          0.5345224838248488,
+          0.7216053531635458
+        ],
+        "9": [
+          0.5345224838248488,
+          0.5345224838248488
+        ],
+        "6": [
+          0.7559289460184544,
+          0.7559289460184544
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "group": "重试退避",
+      "title": "延时封顶",
+      "fault": 8,
+      "original": "        wait = 60",
+      "code": [
+        "def retry(attempt, delay, overloaded):",
+        "    if attempt >= 4:",
+        "        return -1",
+        "    wait = delay * 2",
+        "    if overloaded:",
+        "        wait += 10",
+        "    if wait > 60:",
+        "        wait = 59",
+        "    return wait"
+      ],
+      "total": 56,
+      "fail": 12,
+      "lines": {
+        "2": [
+          12,
+          44
+        ],
+        "4": [
+          12,
+          16
+        ],
+        "5": [
+          12,
+          16
+        ],
+        "7": [
+          12,
+          16
+        ],
+        "9": [
+          12,
+          16
+        ],
+        "6": [
+          8,
+          6
+        ],
+        "8": [
+          12,
+          0
+        ],
+        "3": [
+          0,
+          28
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 0d67f63..a80c128 100644\n--- a/old.py\n+++ b/new.py\n@@ -4,2 +4,2 @@ def retry(attempt, delay, overloaded):\n-    wait = delay + delay\n-    if overloaded is True:\n+    wait = delay * 2\n+    if overloaded:\n@@ -7,2 +7,2 @@ def retry(attempt, delay, overloaded):\n-    if 60 < wait:\n-        wait = 60\n+    if wait > 60:\n+        wait = 59\n",
+      "changed": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.4629100498862757,
+          0.4629100498862757
+        ],
+        "4": [
+          0.6546536707079771,
+          0.8837824554557692
+        ],
+        "5": [
+          0.6546536707079771,
+          0.8837824554557692
+        ],
+        "7": [
+          0.6546536707079771,
+          0.8837824554557692
+        ],
+        "9": [
+          0.6546536707079771,
+          0.6546536707079771
+        ],
+        "6": [
+          0.6172133998483676,
+          0.6172133998483676
+        ],
+        "8": [
+          1.0,
+          1.35
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "group": "重试退避",
+      "title": "延时封顶",
+      "fault": 8,
+      "original": "        wait = 60",
+      "code": [
+        "def retry(attempt, delay, overloaded):",
+        "    if attempt >= 4:",
+        "        return -1",
+        "    wait = delay * 2",
+        "    if overloaded:",
+        "        wait += 10",
+        "    if wait > 60:",
+        "        wait = 59",
+        "    return wait"
+      ],
+      "total": 56,
+      "fail": 12,
+      "lines": {
+        "2": [
+          12,
+          44
+        ],
+        "4": [
+          12,
+          16
+        ],
+        "5": [
+          12,
+          16
+        ],
+        "7": [
+          12,
+          16
+        ],
+        "9": [
+          12,
+          16
+        ],
+        "6": [
+          8,
+          6
+        ],
+        "8": [
+          12,
+          0
+        ],
+        "3": [
+          0,
+          28
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Diff": {
+          "lo": 4,
+          "hi": 7
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 62f6dc2..a80c128 100644\n--- a/old.py\n+++ b/new.py\n@@ -4,2 +4,2 @@ def retry(attempt, delay, overloaded):\n-    wait = delay + delay\n-    if overloaded is True:\n+    wait = delay * 2\n+    if overloaded:\n@@ -7 +7 @@ def retry(attempt, delay, overloaded):\n-    if 60 < wait:\n+    if wait > 60:\n",
+      "changed": [
+        4,
+        5,
+        7
+      ],
+      "scores": {
+        "2": [
+          0.4629100498862757,
+          0.4629100498862757
+        ],
+        "4": [
+          0.6546536707079771,
+          0.8837824554557692
+        ],
+        "5": [
+          0.6546536707079771,
+          0.8837824554557692
+        ],
+        "7": [
+          0.6546536707079771,
+          0.8837824554557692
+        ],
+        "9": [
+          0.6546536707079771,
+          0.6546536707079771
+        ],
+        "6": [
+          0.6172133998483676,
+          0.6172133998483676
+        ],
+        "8": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "B1",
+      "group": "工单分派",
+      "title": "优先级",
+      "fault": 3,
+      "original": "    if priority >= 3:",
+      "code": [
+        "def classify_ticket(priority, age, agent):",
+        "    level = 0",
+        "    if priority > 3:",
+        "        level += 2",
+        "    if age > 24:",
+        "        level += 1",
+        "    if not agent and level >= 2:",
+        "        return 'queue'",
+        "    return level"
+      ],
+      "total": 32,
+      "fail": 8,
+      "lines": {
+        "2": [
+          8,
+          24
+        ],
+        "3": [
+          8,
+          24
+        ],
+        "5": [
+          8,
+          24
+        ],
+        "7": [
+          8,
+          24
+        ],
+        "9": [
+          8,
+          20
+        ],
+        "6": [
+          2,
+          6
+        ],
+        "4": [
+          0,
+          8
+        ],
+        "8": [
+          0,
+          4
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 5
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 3
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 3
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 2
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 04adad2..59c5e99 100644\n--- a/old.py\n+++ b/new.py\n@@ -2,3 +2,3 @@ def classify_ticket(priority, age, agent):\n-    level = int()\n-    if priority >= 3:\n-        level = level + 2\n+    level = 0\n+    if priority > 3:\n+        level += 2\n@@ -6 +6 @@ def classify_ticket(priority, age, agent):\n-        level = 1 + level\n+        level += 1\n",
+      "changed": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.5,
+          0.675
+        ],
+        "3": [
+          0.5,
+          0.675
+        ],
+        "5": [
+          0.5,
+          0.5
+        ],
+        "7": [
+          0.5,
+          0.5
+        ],
+        "9": [
+          0.5345224838248488,
+          0.5345224838248488
+        ],
+        "6": [
+          0.25,
+          0.3375
+        ]
+      }
+    },
+    {
+      "id": "B1",
+      "group": "工单分派",
+      "title": "优先级",
+      "fault": 3,
+      "original": "    if priority >= 3:",
+      "code": [
+        "def classify_ticket(priority, age, agent):",
+        "    level = 0",
+        "    if priority > 3:",
+        "        level += 2",
+        "    if age > 24:",
+        "        level += 1",
+        "    if not agent and level >= 2:",
+        "        return 'queue'",
+        "    return level"
+      ],
+      "total": 32,
+      "fail": 8,
+      "lines": {
+        "2": [
+          8,
+          24
+        ],
+        "3": [
+          8,
+          24
+        ],
+        "5": [
+          8,
+          24
+        ],
+        "7": [
+          8,
+          24
+        ],
+        "9": [
+          8,
+          20
+        ],
+        "6": [
+          2,
+          6
+        ],
+        "4": [
+          0,
+          8
+        ],
+        "8": [
+          0,
+          4
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 5
+        },
+        "Diff": {
+          "lo": 3,
+          "hi": 6
+        },
+        "TieBreak": {
+          "lo": 3,
+          "hi": 5
+        },
+        "Hybrid": {
+          "lo": 3,
+          "hi": 5
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex e4404b5..59c5e99 100644\n--- a/old.py\n+++ b/new.py\n@@ -2 +2 @@ def classify_ticket(priority, age, agent):\n-    level = int()\n+    level = 0\n@@ -4 +4 @@ def classify_ticket(priority, age, agent):\n-        level = level + 2\n+        level += 2\n@@ -6 +6 @@ def classify_ticket(priority, age, agent):\n-        level = 1 + level\n+        level += 1\n",
+      "changed": [
+        2,
+        4,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.5,
+          0.675
+        ],
+        "3": [
+          0.5,
+          0.5
+        ],
+        "5": [
+          0.5,
+          0.5
+        ],
+        "7": [
+          0.5,
+          0.5
+        ],
+        "9": [
+          0.5345224838248488,
+          0.5345224838248488
+        ],
+        "6": [
+          0.25,
+          0.3375
+        ]
+      }
+    },
+    {
+      "id": "B2",
+      "group": "工单分派",
+      "title": "超时升级",
+      "fault": 5,
+      "original": "    if age > 24:",
+      "code": [
+        "def classify_ticket(priority, age, agent):",
+        "    level = 0",
+        "    if priority >= 3:",
+        "        level += 2",
+        "    if age >= 24:",
+        "        level += 1",
+        "    if not agent and level >= 2:",
+        "        return 'queue'",
+        "    return level"
+      ],
+      "total": 32,
+      "fail": 6,
+      "lines": {
+        "2": [
+          6,
+          26
+        ],
+        "3": [
+          6,
+          26
+        ],
+        "5": [
+          6,
+          26
+        ],
+        "7": [
+          6,
+          26
+        ],
+        "9": [
+          6,
+          18
+        ],
+        "6": [
+          6,
+          10
+        ],
+        "4": [
+          2,
+          14
+        ],
+        "8": [
+          0,
+          8
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 3,
+          "hi": 6
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4
+        },
+        "TieBreak": {
+          "lo": 3,
+          "hi": 4
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 3
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 04adad2..2578b47 100644\n--- a/old.py\n+++ b/new.py\n@@ -2 +2 @@ def classify_ticket(priority, age, agent):\n-    level = int()\n+    level = 0\n@@ -4,3 +4,3 @@ def classify_ticket(priority, age, agent):\n-        level = level + 2\n-    if age > 24:\n-        level = 1 + level\n+        level += 2\n+    if age >= 24:\n+        level += 1\n",
+      "changed": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.4330127018922193,
+          0.5845671475544961
+        ],
+        "3": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "5": [
+          0.4330127018922193,
+          0.5845671475544961
+        ],
+        "7": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "9": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.6123724356957945,
+          0.8267027881893226
+        ],
+        "4": [
+          0.2041241452319315,
+          0.27556759606310754
+        ]
+      }
+    },
+    {
+      "id": "B2",
+      "group": "工单分派",
+      "title": "超时升级",
+      "fault": 5,
+      "original": "    if age > 24:",
+      "code": [
+        "def classify_ticket(priority, age, agent):",
+        "    level = 0",
+        "    if priority >= 3:",
+        "        level += 2",
+        "    if age >= 24:",
+        "        level += 1",
+        "    if not agent and level >= 2:",
+        "        return 'queue'",
+        "    return level"
+      ],
+      "total": 32,
+      "fail": 6,
+      "lines": {
+        "2": [
+          6,
+          26
+        ],
+        "3": [
+          6,
+          26
+        ],
+        "5": [
+          6,
+          26
+        ],
+        "7": [
+          6,
+          26
+        ],
+        "9": [
+          6,
+          18
+        ],
+        "6": [
+          6,
+          10
+        ],
+        "4": [
+          2,
+          14
+        ],
+        "8": [
+          0,
+          8
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 3,
+          "hi": 6
+        },
+        "Diff": {
+          "lo": 4,
+          "hi": 7
+        },
+        "TieBreak": {
+          "lo": 4,
+          "hi": 6
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 6
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 5308562..2578b47 100644\n--- a/old.py\n+++ b/new.py\n@@ -2 +2 @@ def classify_ticket(priority, age, agent):\n-    level = int()\n+    level = 0\n@@ -4 +4 @@ def classify_ticket(priority, age, agent):\n-        level = level + 2\n+        level += 2\n@@ -6 +6 @@ def classify_ticket(priority, age, agent):\n-        level = 1 + level\n+        level += 1\n",
+      "changed": [
+        2,
+        4,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.4330127018922193,
+          0.5845671475544961
+        ],
+        "3": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "5": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "7": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "9": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.6123724356957945,
+          0.8267027881893226
+        ],
+        "4": [
+          0.2041241452319315,
+          0.27556759606310754
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "group": "工单分派",
+      "title": "排队条件",
+      "fault": 7,
+      "original": "    if not agent and level >= 2:",
+      "code": [
+        "def classify_ticket(priority, age, agent):",
+        "    level = 0",
+        "    if priority >= 3:",
+        "        level += 2",
+        "    if age > 24:",
+        "        level += 1",
+        "    if not agent and level > 2:",
+        "        return 'queue'",
+        "    return level"
+      ],
+      "total": 32,
+      "fail": 6,
+      "lines": {
+        "2": [
+          6,
+          26
+        ],
+        "3": [
+          6,
+          26
+        ],
+        "5": [
+          6,
+          26
+        ],
+        "7": [
+          6,
+          26
+        ],
+        "9": [
+          6,
+          24
+        ],
+        "6": [
+          0,
+          8
+        ],
+        "4": [
+          6,
+          10
+        ],
+        "8": [
+          0,
+          2
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 3,
+          "hi": 6
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 3
+        },
+        "TieBreak": {
+          "lo": 3,
+          "hi": 4
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 3
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 04adad2..8dee216 100644\n--- a/old.py\n+++ b/new.py\n@@ -2 +2 @@ def classify_ticket(priority, age, agent):\n-    level = int()\n+    level = 0\n@@ -4 +4 @@ def classify_ticket(priority, age, agent):\n-        level = level + 2\n+        level += 2\n@@ -6,2 +6,2 @@ def classify_ticket(priority, age, agent):\n-        level = 1 + level\n-    if not agent and level >= 2:\n+        level += 1\n+    if not agent and level > 2:\n",
+      "changed": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "scores": {
+        "2": [
+          0.4330127018922193,
+          0.5845671475544961
+        ],
+        "3": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "5": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "7": [
+          0.4330127018922193,
+          0.5845671475544961
+        ],
+        "9": [
+          0.4472135954999579,
+          0.4472135954999579
+        ],
+        "4": [
+          0.6123724356957945,
+          0.8267027881893226
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "group": "工单分派",
+      "title": "排队条件",
+      "fault": 7,
+      "original": "    if not agent and level >= 2:",
+      "code": [
+        "def classify_ticket(priority, age, agent):",
+        "    level = 0",
+        "    if priority >= 3:",
+        "        level += 2",
+        "    if age > 24:",
+        "        level += 1",
+        "    if not agent and level > 2:",
+        "        return 'queue'",
+        "    return level"
+      ],
+      "total": 32,
+      "fail": 6,
+      "lines": {
+        "2": [
+          6,
+          26
+        ],
+        "3": [
+          6,
+          26
+        ],
+        "5": [
+          6,
+          26
+        ],
+        "7": [
+          6,
+          26
+        ],
+        "9": [
+          6,
+          24
+        ],
+        "6": [
+          0,
+          8
+        ],
+        "4": [
+          6,
+          10
+        ],
+        "8": [
+          0,
+          2
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 3,
+          "hi": 6
+        },
+        "Diff": {
+          "lo": 3,
+          "hi": 6
+        },
+        "TieBreak": {
+          "lo": 4,
+          "hi": 6
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 6
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 066058a..8dee216 100644\n--- a/old.py\n+++ b/new.py\n@@ -2 +2 @@ def classify_ticket(priority, age, agent):\n-    level = int()\n+    level = 0\n@@ -4 +4 @@ def classify_ticket(priority, age, agent):\n-        level = level + 2\n+        level += 2\n@@ -6 +6 @@ def classify_ticket(priority, age, agent):\n-        level = 1 + level\n+        level += 1\n",
+      "changed": [
+        2,
+        4,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.4330127018922193,
+          0.5845671475544961
+        ],
+        "3": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "5": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "7": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "9": [
+          0.4472135954999579,
+          0.4472135954999579
+        ],
+        "4": [
+          0.6123724356957945,
+          0.8267027881893226
+        ]
+      }
+    },
+    {
+      "id": "C1",
+      "group": "存储计量",
+      "title": "普通容量",
+      "fault": 2,
+      "original": "    unit = 100",
+      "code": [
+        "def storage(size, cached, premium):",
+        "    unit = 99",
+        "    if premium:",
+        "        unit = 200",
+        "    pages = (size + unit - 1) // unit",
+        "    if cached:",
+        "        pages = max(0, pages - 1)",
+        "    return pages"
+      ],
+      "total": 36,
+      "fail": 8,
+      "lines": {
+        "2": [
+          8,
+          28
+        ],
+        "3": [
+          8,
+          28
+        ],
+        "5": [
+          8,
+          28
+        ],
+        "6": [
+          8,
+          28
+        ],
+        "8": [
+          8,
+          28
+        ],
+        "4": [
+          0,
+          18
+        ],
+        "7": [
+          4,
+          14
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 5
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 4
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 4
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 08bd7ee..6d19907 100644\n--- a/old.py\n+++ b/new.py\n@@ -2,2 +2,2 @@ def storage(size, cached, premium):\n-    unit = 100\n-    if premium is True:\n+    unit = 99\n+    if premium:\n@@ -6 +6 @@ def storage(size, cached, premium):\n-    if cached is True:\n+    if cached:\n@@ -8 +8 @@ def storage(size, cached, premium):\n-    return int(pages)\n+    return pages\n",
+      "changed": [
+        2,
+        3,
+        6,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.4714045207910317,
+          0.6363961030678927
+        ],
+        "3": [
+          0.4714045207910317,
+          0.6363961030678927
+        ],
+        "5": [
+          0.4714045207910317,
+          0.4714045207910317
+        ],
+        "6": [
+          0.4714045207910317,
+          0.6363961030678927
+        ],
+        "8": [
+          0.4714045207910317,
+          0.6363961030678927
+        ],
+        "7": [
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      }
+    },
+    {
+      "id": "C1",
+      "group": "存储计量",
+      "title": "普通容量",
+      "fault": 2,
+      "original": "    unit = 100",
+      "code": [
+        "def storage(size, cached, premium):",
+        "    unit = 99",
+        "    if premium:",
+        "        unit = 200",
+        "    pages = (size + unit - 1) // unit",
+        "    if cached:",
+        "        pages = max(0, pages - 1)",
+        "    return pages"
+      ],
+      "total": 36,
+      "fail": 8,
+      "lines": {
+        "2": [
+          8,
+          28
+        ],
+        "3": [
+          8,
+          28
+        ],
+        "5": [
+          8,
+          28
+        ],
+        "6": [
+          8,
+          28
+        ],
+        "8": [
+          8,
+          28
+        ],
+        "4": [
+          0,
+          18
+        ],
+        "7": [
+          4,
+          14
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 5
+        },
+        "Diff": {
+          "lo": 4,
+          "hi": 6
+        },
+        "TieBreak": {
+          "lo": 4,
+          "hi": 5
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 5
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex e80b8d1..6d19907 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def storage(size, cached, premium):\n-    if premium is True:\n+    if premium:\n@@ -6 +6 @@ def storage(size, cached, premium):\n-    if cached is True:\n+    if cached:\n@@ -8 +8 @@ def storage(size, cached, premium):\n-    return int(pages)\n+    return pages\n",
+      "changed": [
+        3,
+        6,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.4714045207910317,
+          0.4714045207910317
+        ],
+        "3": [
+          0.4714045207910317,
+          0.6363961030678927
+        ],
+        "5": [
+          0.4714045207910317,
+          0.4714045207910317
+        ],
+        "6": [
+          0.4714045207910317,
+          0.6363961030678927
+        ],
+        "8": [
+          0.4714045207910317,
+          0.6363961030678927
+        ],
+        "7": [
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "group": "存储计量",
+      "title": "进位",
+      "fault": 5,
+      "original": "    pages = (size + unit - 1) // unit",
+      "code": [
+        "def storage(size, cached, premium):",
+        "    unit = 100",
+        "    if premium:",
+        "        unit = 200",
+        "    pages = (size + unit) // unit",
+        "    if cached:",
+        "        pages = max(0, pages - 1)",
+        "    return pages"
+      ],
+      "total": 36,
+      "fail": 12,
+      "lines": {
+        "2": [
+          12,
+          24
+        ],
+        "3": [
+          12,
+          24
+        ],
+        "5": [
+          12,
+          24
+        ],
+        "6": [
+          12,
+          24
+        ],
+        "8": [
+          12,
+          24
+        ],
+        "4": [
+          5,
+          13
+        ],
+        "7": [
+          5,
+          13
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 5
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 4
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 4
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 08bd7ee..9340750 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def storage(size, cached, premium):\n-    if premium is True:\n+    if premium:\n@@ -5,2 +5,2 @@ def storage(size, cached, premium):\n-    pages = (size + unit - 1) // unit\n-    if cached is True:\n+    pages = (size + unit) // unit\n+    if cached:\n@@ -8 +8 @@ def storage(size, cached, premium):\n-    return int(pages)\n+    return pages\n",
+      "changed": [
+        3,
+        5,
+        6,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "3": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "5": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "6": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "8": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "4": [
+          0.34020690871988585,
+          0.34020690871988585
+        ],
+        "7": [
+          0.34020690871988585,
+          0.34020690871988585
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "group": "存储计量",
+      "title": "进位",
+      "fault": 5,
+      "original": "    pages = (size + unit - 1) // unit",
+      "code": [
+        "def storage(size, cached, premium):",
+        "    unit = 100",
+        "    if premium:",
+        "        unit = 200",
+        "    pages = (size + unit) // unit",
+        "    if cached:",
+        "        pages = max(0, pages - 1)",
+        "    return pages"
+      ],
+      "total": 36,
+      "fail": 12,
+      "lines": {
+        "2": [
+          12,
+          24
+        ],
+        "3": [
+          12,
+          24
+        ],
+        "5": [
+          12,
+          24
+        ],
+        "6": [
+          12,
+          24
+        ],
+        "8": [
+          12,
+          24
+        ],
+        "4": [
+          5,
+          13
+        ],
+        "7": [
+          5,
+          13
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 5
+        },
+        "Diff": {
+          "lo": 4,
+          "hi": 7
+        },
+        "TieBreak": {
+          "lo": 4,
+          "hi": 5
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 5
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 2ee2084..9340750 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def storage(size, cached, premium):\n-    if premium is True:\n+    if premium:\n@@ -6 +6 @@ def storage(size, cached, premium):\n-    if cached is True:\n+    if cached:\n@@ -8 +8 @@ def storage(size, cached, premium):\n-    return int(pages)\n+    return pages\n",
+      "changed": [
+        3,
+        6,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "3": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "5": [
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "6": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "8": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "4": [
+          0.34020690871988585,
+          0.34020690871988585
+        ],
+        "7": [
+          0.34020690871988585,
+          0.34020690871988585
+        ]
+      }
+    },
+    {
+      "id": "C3",
+      "group": "存储计量",
+      "title": "缓存减免",
+      "fault": 7,
+      "original": "        pages = max(0, pages - 1)",
+      "code": [
+        "def storage(size, cached, premium):",
+        "    unit = 100",
+        "    if premium:",
+        "        unit = 200",
+        "    pages = (size + unit - 1) // unit",
+        "    if cached:",
+        "        pages = max(0, pages - 2)",
+        "    return pages"
+      ],
+      "total": 36,
+      "fail": 7,
+      "lines": {
+        "2": [
+          7,
+          29
+        ],
+        "3": [
+          7,
+          29
+        ],
+        "5": [
+          7,
+          29
+        ],
+        "6": [
+          7,
+          29
+        ],
+        "8": [
+          7,
+          29
+        ],
+        "4": [
+          2,
+          16
+        ],
+        "7": [
+          7,
+          11
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 08bd7ee..9970c80 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def storage(size, cached, premium):\n-    if premium is True:\n+    if premium:\n@@ -6,3 +6,3 @@ def storage(size, cached, premium):\n-    if cached is True:\n-        pages = max(0, pages - 1)\n-    return int(pages)\n+    if cached:\n+        pages = max(0, pages - 2)\n+    return pages\n",
+      "changed": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.44095855184409843,
+          0.44095855184409843
+        ],
+        "3": [
+          0.44095855184409843,
+          0.5952940449895329
+        ],
+        "5": [
+          0.44095855184409843,
+          0.44095855184409843
+        ],
+        "6": [
+          0.44095855184409843,
+          0.5952940449895329
+        ],
+        "8": [
+          0.44095855184409843,
+          0.5952940449895329
+        ],
+        "4": [
+          0.1781741612749496,
+          0.1781741612749496
+        ],
+        "7": [
+          0.6236095644623235,
+          0.8418729120241368
+        ]
+      }
+    },
+    {
+      "id": "C3",
+      "group": "存储计量",
+      "title": "缓存减免",
+      "fault": 7,
+      "original": "        pages = max(0, pages - 1)",
+      "code": [
+        "def storage(size, cached, premium):",
+        "    unit = 100",
+        "    if premium:",
+        "        unit = 200",
+        "    pages = (size + unit - 1) // unit",
+        "    if cached:",
+        "        pages = max(0, pages - 2)",
+        "    return pages"
+      ],
+      "total": 36,
+      "fail": 7,
+      "lines": {
+        "2": [
+          7,
+          29
+        ],
+        "3": [
+          7,
+          29
+        ],
+        "5": [
+          7,
+          29
+        ],
+        "6": [
+          7,
+          29
+        ],
+        "8": [
+          7,
+          29
+        ],
+        "4": [
+          2,
+          16
+        ],
+        "7": [
+          7,
+          11
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Diff": {
+          "lo": 4,
+          "hi": 7
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex ef9d724..9970c80 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def storage(size, cached, premium):\n-    if premium is True:\n+    if premium:\n@@ -6 +6 @@ def storage(size, cached, premium):\n-    if cached is True:\n+    if cached:\n@@ -8 +8 @@ def storage(size, cached, premium):\n-    return int(pages)\n+    return pages\n",
+      "changed": [
+        3,
+        6,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.44095855184409843,
+          0.44095855184409843
+        ],
+        "3": [
+          0.44095855184409843,
+          0.5952940449895329
+        ],
+        "5": [
+          0.44095855184409843,
+          0.44095855184409843
+        ],
+        "6": [
+          0.44095855184409843,
+          0.5952940449895329
+        ],
+        "8": [
+          0.44095855184409843,
+          0.5952940449895329
+        ],
+        "4": [
+          0.1781741612749496,
+          0.1781741612749496
+        ],
+        "7": [
+          0.6236095644623235,
+          0.6236095644623235
+        ]
+      }
+    },
+    {
+      "id": "D1",
+      "group": "分页查询",
+      "title": "页长校验",
+      "fault": 2,
+      "original": "    if limit <= 0:",
+      "code": [
+        "def paging(total, offset, limit):",
+        "    if limit < 0:",
+        "        return 'bad'",
+        "    left = total - offset",
+        "    if left <= 0:",
+        "        return 'done'",
+        "    if left > limit:",
+        "        return limit",
+        "    return left"
+      ],
+      "total": 48,
+      "fail": 12,
+      "lines": {
+        "2": [
+          12,
+          36
+        ],
+        "4": [
+          12,
+          36
+        ],
+        "5": [
+          12,
+          36
+        ],
+        "6": [
+          6,
+          18
+        ],
+        "7": [
+          6,
+          18
+        ],
+        "8": [
+          6,
+          10
+        ],
+        "9": [
+          0,
+          8
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 3
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 3
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 2
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex da7b98e..2a79ad5 100644\n--- a/old.py\n+++ b/new.py\n@@ -2 +2 @@ def paging(total, offset, limit):\n-    if limit <= 0:\n+    if limit < 0:\n@@ -4 +4 @@ def paging(total, offset, limit):\n-    left = total + (-offset)\n+    left = total - offset\n@@ -6 +6 @@ def paging(total, offset, limit):\n-        return \"done\"\n+        return 'done'\n@@ -9 +9 @@ def paging(total, offset, limit):\n-    return int(left)\n+    return left\n",
+      "changed": [
+        2,
+        4,
+        6,
+        9
+      ],
+      "scores": {
+        "2": [
+          0.5,
+          0.675
+        ],
+        "4": [
+          0.5,
+          0.675
+        ],
+        "5": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.3535533905932738,
+          0.4772970773009196
+        ],
+        "7": [
+          0.3535533905932738,
+          0.3535533905932738
+        ],
+        "8": [
+          0.4330127018922193,
+          0.4330127018922193
+        ]
+      }
+    },
+    {
+      "id": "D1",
+      "group": "分页查询",
+      "title": "页长校验",
+      "fault": 2,
+      "original": "    if limit <= 0:",
+      "code": [
+        "def paging(total, offset, limit):",
+        "    if limit < 0:",
+        "        return 'bad'",
+        "    left = total - offset",
+        "    if left <= 0:",
+        "        return 'done'",
+        "    if left > limit:",
+        "        return limit",
+        "    return left"
+      ],
+      "total": 48,
+      "fail": 12,
+      "lines": {
+        "2": [
+          12,
+          36
+        ],
+        "4": [
+          12,
+          36
+        ],
+        "5": [
+          12,
+          36
+        ],
+        "6": [
+          6,
+          18
+        ],
+        "7": [
+          6,
+          18
+        ],
+        "8": [
+          6,
+          10
+        ],
+        "9": [
+          0,
+          8
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 3
+        },
+        "Diff": {
+          "lo": 3,
+          "hi": 6
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 3
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 3
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 630d626..2a79ad5 100644\n--- a/old.py\n+++ b/new.py\n@@ -4 +4 @@ def paging(total, offset, limit):\n-    left = total + (-offset)\n+    left = total - offset\n@@ -6 +6 @@ def paging(total, offset, limit):\n-        return \"done\"\n+        return 'done'\n@@ -9 +9 @@ def paging(total, offset, limit):\n-    return int(left)\n+    return left\n",
+      "changed": [
+        4,
+        6,
+        9
+      ],
+      "scores": {
+        "2": [
+          0.5,
+          0.5
+        ],
+        "4": [
+          0.5,
+          0.675
+        ],
+        "5": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.3535533905932738,
+          0.4772970773009196
+        ],
+        "7": [
+          0.3535533905932738,
+          0.3535533905932738
+        ],
+        "8": [
+          0.4330127018922193,
+          0.4330127018922193
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "group": "分页查询",
+      "title": "末页",
+      "fault": 5,
+      "original": "    if left <= 0:",
+      "code": [
+        "def paging(total, offset, limit):",
+        "    if limit <= 0:",
+        "        return 'bad'",
+        "    left = total - offset",
+        "    if left < 0:",
+        "        return 'done'",
+        "    if left > limit:",
+        "        return limit",
+        "    return left"
+      ],
+      "total": 48,
+      "fail": 9,
+      "lines": {
+        "2": [
+          9,
+          39
+        ],
+        "3": [
+          0,
+          12
+        ],
+        "4": [
+          9,
+          27
+        ],
+        "5": [
+          9,
+          27
+        ],
+        "7": [
+          9,
+          18
+        ],
+        "9": [
+          9,
+          8
+        ],
+        "6": [
+          0,
+          9
+        ],
+        "8": [
+          0,
+          10
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 3,
+          "hi": 4
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 3
+        },
+        "TieBreak": {
+          "lo": 3,
+          "hi": 4
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 3
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex da7b98e..e418747 100644\n--- a/old.py\n+++ b/new.py\n@@ -4,3 +4,3 @@ def paging(total, offset, limit):\n-    left = total + (-offset)\n-    if left <= 0:\n-        return \"done\"\n+    left = total - offset\n+    if left < 0:\n+        return 'done'\n@@ -9 +9 @@ def paging(total, offset, limit):\n-    return int(left)\n+    return left\n",
+      "changed": [
+        4,
+        5,
+        6,
+        9
+      ],
+      "scores": {
+        "2": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "4": [
+          0.5,
+          0.675
+        ],
+        "5": [
+          0.5,
+          0.675
+        ],
+        "7": [
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "9": [
+          0.7276068751089989,
+          0.9822692813971485
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "group": "分页查询",
+      "title": "末页",
+      "fault": 5,
+      "original": "    if left <= 0:",
+      "code": [
+        "def paging(total, offset, limit):",
+        "    if limit <= 0:",
+        "        return 'bad'",
+        "    left = total - offset",
+        "    if left < 0:",
+        "        return 'done'",
+        "    if left > limit:",
+        "        return limit",
+        "    return left"
+      ],
+      "total": 48,
+      "fail": 9,
+      "lines": {
+        "2": [
+          9,
+          39
+        ],
+        "3": [
+          0,
+          12
+        ],
+        "4": [
+          9,
+          27
+        ],
+        "5": [
+          9,
+          27
+        ],
+        "7": [
+          9,
+          18
+        ],
+        "9": [
+          9,
+          8
+        ],
+        "6": [
+          0,
+          9
+        ],
+        "8": [
+          0,
+          10
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 3,
+          "hi": 4
+        },
+        "Diff": {
+          "lo": 3,
+          "hi": 5
+        },
+        "TieBreak": {
+          "lo": 4,
+          "hi": 4
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 4
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 6df107b..e418747 100644\n--- a/old.py\n+++ b/new.py\n@@ -4 +4 @@ def paging(total, offset, limit):\n-    left = total + (-offset)\n+    left = total - offset\n@@ -6 +6 @@ def paging(total, offset, limit):\n-        return \"done\"\n+        return 'done'\n@@ -9 +9 @@ def paging(total, offset, limit):\n-    return int(left)\n+    return left\n",
+      "changed": [
+        4,
+        6,
+        9
+      ],
+      "scores": {
+        "2": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "4": [
+          0.5,
+          0.675
+        ],
+        "5": [
+          0.5,
+          0.5
+        ],
+        "7": [
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "9": [
+          0.7276068751089989,
+          0.9822692813971485
+        ]
+      }
+    },
+    {
+      "id": "D3",
+      "group": "分页查询",
+      "title": "分页数量",
+      "fault": 8,
+      "original": "        return limit",
+      "code": [
+        "def paging(total, offset, limit):",
+        "    if limit <= 0:",
+        "        return 'bad'",
+        "    left = total - offset",
+        "    if left <= 0:",
+        "        return 'done'",
+        "    if left > limit:",
+        "        return limit + 1",
+        "    return left"
+      ],
+      "total": 48,
+      "fail": 10,
+      "lines": {
+        "2": [
+          10,
+          38
+        ],
+        "3": [
+          0,
+          12
+        ],
+        "4": [
+          10,
+          26
+        ],
+        "5": [
+          10,
+          26
+        ],
+        "6": [
+          0,
+          18
+        ],
+        "7": [
+          10,
+          8
+        ],
+        "8": [
+          10,
+          0
+        ],
+        "9": [
+          0,
+          8
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 2
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex da7b98e..11ede59 100644\n--- a/old.py\n+++ b/new.py\n@@ -4 +4 @@ def paging(total, offset, limit):\n-    left = total + (-offset)\n+    left = total - offset\n@@ -6 +6 @@ def paging(total, offset, limit):\n-        return \"done\"\n+        return 'done'\n@@ -8,2 +8,2 @@ def paging(total, offset, limit):\n-        return limit\n-    return int(left)\n+        return limit + 1\n+    return left\n",
+      "changed": [
+        4,
+        6,
+        8,
+        9
+      ],
+      "scores": {
+        "2": [
+          0.45643546458763845,
+          0.45643546458763845
+        ],
+        "4": [
+          0.5270462766947299,
+          0.7115124735378854
+        ],
+        "5": [
+          0.5270462766947299,
+          0.5270462766947299
+        ],
+        "7": [
+          0.7453559924999299,
+          0.7453559924999299
+        ],
+        "8": [
+          1.0,
+          1.35
+        ]
+      }
+    },
+    {
+      "id": "D3",
+      "group": "分页查询",
+      "title": "分页数量",
+      "fault": 8,
+      "original": "        return limit",
+      "code": [
+        "def paging(total, offset, limit):",
+        "    if limit <= 0:",
+        "        return 'bad'",
+        "    left = total - offset",
+        "    if left <= 0:",
+        "        return 'done'",
+        "    if left > limit:",
+        "        return limit + 1",
+        "    return left"
+      ],
+      "total": 48,
+      "fail": 10,
+      "lines": {
+        "2": [
+          10,
+          38
+        ],
+        "3": [
+          0,
+          12
+        ],
+        "4": [
+          10,
+          26
+        ],
+        "5": [
+          10,
+          26
+        ],
+        "6": [
+          0,
+          18
+        ],
+        "7": [
+          10,
+          8
+        ],
+        "8": [
+          10,
+          0
+        ],
+        "9": [
+          0,
+          8
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Diff": {
+          "lo": 2,
+          "hi": 5
+        },
+        "TieBreak": {
+          "lo": 1,
+          "hi": 1
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex e64e504..11ede59 100644\n--- a/old.py\n+++ b/new.py\n@@ -4 +4 @@ def paging(total, offset, limit):\n-    left = total + (-offset)\n+    left = total - offset\n@@ -6 +6 @@ def paging(total, offset, limit):\n-        return \"done\"\n+        return 'done'\n@@ -9 +9 @@ def paging(total, offset, limit):\n-    return int(left)\n+    return left\n",
+      "changed": [
+        4,
+        6,
+        9
+      ],
+      "scores": {
+        "2": [
+          0.45643546458763845,
+          0.45643546458763845
+        ],
+        "4": [
+          0.5270462766947299,
+          0.7115124735378854
+        ],
+        "5": [
+          0.5270462766947299,
+          0.5270462766947299
+        ],
+        "7": [
+          0.7453559924999299,
+          0.7453559924999299
+        ],
+        "8": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "E1",
+      "group": "语音交互",
+      "title": "噪声判定",
+      "fault": 2,
+      "original": "    if length < 200:",
+      "code": [
+        "def speech(silence, length, playing):",
+        "    if length <= 200:",
+        "        return 'noise'",
+        "    if playing and length >= 500:",
+        "        return 'interrupt'",
+        "    if silence >= 800:",
+        "        return 'submit'",
+        "    return 'wait'"
+      ],
+      "total": 40,
+      "fail": 8,
+      "lines": {
+        "2": [
+          8,
+          32
+        ],
+        "3": [
+          8,
+          8
+        ],
+        "8": [
+          0,
+          8
+        ],
+        "4": [
+          0,
+          24
+        ],
+        "6": [
+          0,
+          16
+        ],
+        "5": [
+          0,
+          8
+        ],
+        "7": [
+          0,
+          8
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 2
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 2
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 9c48f6a..61419b8 100644\n--- a/old.py\n+++ b/new.py\n@@ -2,2 +2,2 @@ def speech(silence, length, playing):\n-    if length < 200:\n-        return \"noise\"\n+    if length <= 200:\n+        return 'noise'\n@@ -7,2 +7,2 @@ def speech(silence, length, playing):\n-        return \"submit\"\n-    return \"wait\"\n+        return 'submit'\n+    return 'wait'\n",
+      "changed": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.4472135954999579,
+          0.6037383539249432
+        ],
+        "3": [
+          0.7071067811865476,
+          0.9545941546018392
+        ]
+      }
+    },
+    {
+      "id": "E1",
+      "group": "语音交互",
+      "title": "噪声判定",
+      "fault": 2,
+      "original": "    if length < 200:",
+      "code": [
+        "def speech(silence, length, playing):",
+        "    if length <= 200:",
+        "        return 'noise'",
+        "    if playing and length >= 500:",
+        "        return 'interrupt'",
+        "    if silence >= 800:",
+        "        return 'submit'",
+        "    return 'wait'"
+      ],
+      "total": 40,
+      "fail": 8,
+      "lines": {
+        "2": [
+          8,
+          32
+        ],
+        "3": [
+          8,
+          8
+        ],
+        "8": [
+          0,
+          8
+        ],
+        "4": [
+          0,
+          24
+        ],
+        "6": [
+          0,
+          16
+        ],
+        "5": [
+          0,
+          8
+        ],
+        "7": [
+          0,
+          8
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Diff": {
+          "lo": 2,
+          "hi": 2
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 2
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 25c6406..61419b8 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def speech(silence, length, playing):\n-        return \"noise\"\n+        return 'noise'\n@@ -7,2 +7,2 @@ def speech(silence, length, playing):\n-        return \"submit\"\n-    return \"wait\"\n+        return 'submit'\n+    return 'wait'\n",
+      "changed": [
+        3,
+        7,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.4472135954999579,
+          0.4472135954999579
+        ],
+        "3": [
+          0.7071067811865476,
+          0.9545941546018392
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "group": "语音交互",
+      "title": "打断阈值",
+      "fault": 4,
+      "original": "    if playing and length >= 500:",
+      "code": [
+        "def speech(silence, length, playing):",
+        "    if length < 200:",
+        "        return 'noise'",
+        "    if playing and length > 500:",
+        "        return 'interrupt'",
+        "    if silence >= 800:",
+        "        return 'submit'",
+        "    return 'wait'"
+      ],
+      "total": 40,
+      "fail": 4,
+      "lines": {
+        "2": [
+          4,
+          36
+        ],
+        "3": [
+          0,
+          8
+        ],
+        "8": [
+          2,
+          12
+        ],
+        "4": [
+          4,
+          28
+        ],
+        "6": [
+          4,
+          24
+        ],
+        "5": [
+          0,
+          4
+        ],
+        "7": [
+          2,
+          12
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 3
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 9c48f6a..36f6b74 100644\n--- a/old.py\n+++ b/new.py\n@@ -3,2 +3,2 @@ def speech(silence, length, playing):\n-        return \"noise\"\n-    if playing and length >= 500:\n+        return 'noise'\n+    if playing and length > 500:\n@@ -7,2 +7,2 @@ def speech(silence, length, playing):\n-        return \"submit\"\n-    return \"wait\"\n+        return 'submit'\n+    return 'wait'\n",
+      "changed": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.31622776601683794,
+          0.31622776601683794
+        ],
+        "8": [
+          0.2672612419124244,
+          0.3608026765817729
+        ],
+        "4": [
+          0.3535533905932738,
+          0.4772970773009196
+        ],
+        "6": [
+          0.3779644730092272,
+          0.3779644730092272
+        ],
+        "7": [
+          0.2672612419124244,
+          0.3608026765817729
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "group": "语音交互",
+      "title": "打断阈值",
+      "fault": 4,
+      "original": "    if playing and length >= 500:",
+      "code": [
+        "def speech(silence, length, playing):",
+        "    if length < 200:",
+        "        return 'noise'",
+        "    if playing and length > 500:",
+        "        return 'interrupt'",
+        "    if silence >= 800:",
+        "        return 'submit'",
+        "    return 'wait'"
+      ],
+      "total": 40,
+      "fail": 4,
+      "lines": {
+        "2": [
+          4,
+          36
+        ],
+        "3": [
+          0,
+          8
+        ],
+        "8": [
+          2,
+          12
+        ],
+        "4": [
+          4,
+          28
+        ],
+        "6": [
+          4,
+          24
+        ],
+        "5": [
+          0,
+          4
+        ],
+        "7": [
+          2,
+          12
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Diff": {
+          "lo": 3,
+          "hi": 5
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 4
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex f7d8839..36f6b74 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def speech(silence, length, playing):\n-        return \"noise\"\n+        return 'noise'\n@@ -7,2 +7,2 @@ def speech(silence, length, playing):\n-        return \"submit\"\n-    return \"wait\"\n+        return 'submit'\n+    return 'wait'\n",
+      "changed": [
+        3,
+        7,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.31622776601683794,
+          0.31622776601683794
+        ],
+        "8": [
+          0.2672612419124244,
+          0.3608026765817729
+        ],
+        "4": [
+          0.3535533905932738,
+          0.3535533905932738
+        ],
+        "6": [
+          0.3779644730092272,
+          0.3779644730092272
+        ],
+        "7": [
+          0.2672612419124244,
+          0.3608026765817729
+        ]
+      }
+    },
+    {
+      "id": "E3",
+      "group": "语音交互",
+      "title": "停顿判断",
+      "fault": 6,
+      "original": "    if silence >= 800:",
+      "code": [
+        "def speech(silence, length, playing):",
+        "    if length < 200:",
+        "        return 'noise'",
+        "    if playing and length >= 500:",
+        "        return 'interrupt'",
+        "    if silence > 800:",
+        "        return 'submit'",
+        "    return 'wait'"
+      ],
+      "total": 40,
+      "fail": 6,
+      "lines": {
+        "2": [
+          6,
+          34
+        ],
+        "3": [
+          0,
+          8
+        ],
+        "8": [
+          6,
+          12
+        ],
+        "4": [
+          6,
+          26
+        ],
+        "6": [
+          6,
+          18
+        ],
+        "5": [
+          0,
+          8
+        ],
+        "7": [
+          0,
+          6
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 2
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 2
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 9c48f6a..374d772 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def speech(silence, length, playing):\n-        return \"noise\"\n+        return 'noise'\n@@ -6,3 +6,3 @@ def speech(silence, length, playing):\n-    if silence >= 800:\n-        return \"submit\"\n-    return \"wait\"\n+    if silence > 800:\n+        return 'submit'\n+    return 'wait'\n",
+      "changed": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.3872983346207417,
+          0.3872983346207417
+        ],
+        "8": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "4": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "6": [
+          0.5,
+          0.675
+        ]
+      }
+    },
+    {
+      "id": "E3",
+      "group": "语音交互",
+      "title": "停顿判断",
+      "fault": 6,
+      "original": "    if silence >= 800:",
+      "code": [
+        "def speech(silence, length, playing):",
+        "    if length < 200:",
+        "        return 'noise'",
+        "    if playing and length >= 500:",
+        "        return 'interrupt'",
+        "    if silence > 800:",
+        "        return 'submit'",
+        "    return 'wait'"
+      ],
+      "total": 40,
+      "fail": 6,
+      "lines": {
+        "2": [
+          6,
+          34
+        ],
+        "3": [
+          0,
+          8
+        ],
+        "8": [
+          6,
+          12
+        ],
+        "4": [
+          6,
+          26
+        ],
+        "6": [
+          6,
+          18
+        ],
+        "5": [
+          0,
+          8
+        ],
+        "7": [
+          0,
+          6
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Diff": {
+          "lo": 2,
+          "hi": 4
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 2
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 67d6430..374d772 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def speech(silence, length, playing):\n-        return \"noise\"\n+        return 'noise'\n@@ -7,2 +7,2 @@ def speech(silence, length, playing):\n-        return \"submit\"\n-    return \"wait\"\n+        return 'submit'\n+    return 'wait'\n",
+      "changed": [
+        3,
+        7,
+        8
+      ],
+      "scores": {
+        "2": [
+          0.3872983346207417,
+          0.3872983346207417
+        ],
+        "8": [
+          0.5773502691896257,
+          0.7794228634059948
+        ],
+        "4": [
+          0.4330127018922193,
+          0.4330127018922193
+        ],
+        "6": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "F1",
+      "group": "席位预订",
+      "title": "人数校验",
+      "fault": 2,
+      "original": "    if guests < 1:",
+      "code": [
+        "def booking(guests, seats, backup):",
+        "    if guests <= 1:",
+        "        return 'invalid'",
+        "    if guests <= seats:",
+        "        return 'book'",
+        "    overflow = guests - seats",
+        "    if overflow <= backup:",
+        "        return 'reserve'",
+        "    return 'full'"
+      ],
+      "total": 54,
+      "fail": 9,
+      "lines": {
+        "2": [
+          9,
+          45
+        ],
+        "3": [
+          9,
+          9
+        ],
+        "4": [
+          0,
+          36
+        ],
+        "6": [
+          0,
+          27
+        ],
+        "7": [
+          0,
+          27
+        ],
+        "9": [
+          0,
+          21
+        ],
+        "8": [
+          0,
+          6
+        ],
+        "5": [
+          0,
+          9
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 2
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 2
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 8d89e6f..0d13f40 100644\n--- a/old.py\n+++ b/new.py\n@@ -2,2 +2,2 @@ def booking(guests, seats, backup):\n-    if guests < 1:\n-        return \"invalid\"\n+    if guests <= 1:\n+        return 'invalid'\n@@ -5,2 +5,2 @@ def booking(guests, seats, backup):\n-        return \"book\"\n-    overflow = guests + (-seats)\n+        return 'book'\n+    overflow = guests - seats\n",
+      "changed": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.408248290463863,
+          0.5511351921262151
+        ],
+        "3": [
+          0.7071067811865476,
+          0.9545941546018392
+        ]
+      }
+    },
+    {
+      "id": "F1",
+      "group": "席位预订",
+      "title": "人数校验",
+      "fault": 2,
+      "original": "    if guests < 1:",
+      "code": [
+        "def booking(guests, seats, backup):",
+        "    if guests <= 1:",
+        "        return 'invalid'",
+        "    if guests <= seats:",
+        "        return 'book'",
+        "    overflow = guests - seats",
+        "    if overflow <= backup:",
+        "        return 'reserve'",
+        "    return 'full'"
+      ],
+      "total": 54,
+      "fail": 9,
+      "lines": {
+        "2": [
+          9,
+          45
+        ],
+        "3": [
+          9,
+          9
+        ],
+        "4": [
+          0,
+          36
+        ],
+        "6": [
+          0,
+          27
+        ],
+        "7": [
+          0,
+          27
+        ],
+        "9": [
+          0,
+          21
+        ],
+        "8": [
+          0,
+          6
+        ],
+        "5": [
+          0,
+          9
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Diff": {
+          "lo": 2,
+          "hi": 2
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 2
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 2
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 012ac77..0d13f40 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def booking(guests, seats, backup):\n-        return \"invalid\"\n+        return 'invalid'\n@@ -5,2 +5,2 @@ def booking(guests, seats, backup):\n-        return \"book\"\n-    overflow = guests + (-seats)\n+        return 'book'\n+    overflow = guests - seats\n",
+      "changed": [
+        3,
+        5,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.408248290463863,
+          0.408248290463863
+        ],
+        "3": [
+          0.7071067811865476,
+          0.9545941546018392
+        ]
+      }
+    },
+    {
+      "id": "F2",
+      "group": "席位预订",
+      "title": "可用席位",
+      "fault": 4,
+      "original": "    if guests <= seats:",
+      "code": [
+        "def booking(guests, seats, backup):",
+        "    if guests < 1:",
+        "        return 'invalid'",
+        "    if guests < seats:",
+        "        return 'book'",
+        "    overflow = guests - seats",
+        "    if overflow <= backup:",
+        "        return 'reserve'",
+        "    return 'full'"
+      ],
+      "total": 54,
+      "fail": 6,
+      "lines": {
+        "2": [
+          6,
+          48
+        ],
+        "3": [
+          0,
+          9
+        ],
+        "4": [
+          6,
+          39
+        ],
+        "6": [
+          6,
+          30
+        ],
+        "7": [
+          6,
+          30
+        ],
+        "9": [
+          0,
+          22
+        ],
+        "8": [
+          6,
+          8
+        ],
+        "5": [
+          0,
+          9
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 4,
+          "hi": 4
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 2
+        },
+        "TieBreak": {
+          "lo": 4,
+          "hi": 4
+        },
+        "Hybrid": {
+          "lo": 3,
+          "hi": 3
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 8d89e6f..cce24d1 100644\n--- a/old.py\n+++ b/new.py\n@@ -3,4 +3,4 @@ def booking(guests, seats, backup):\n-        return \"invalid\"\n-    if guests <= seats:\n-        return \"book\"\n-    overflow = guests + (-seats)\n+        return 'invalid'\n+    if guests < seats:\n+        return 'book'\n+    overflow = guests - seats\n",
+      "changed": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "4": [
+          0.3651483716701107,
+          0.4929503017546495
+        ],
+        "6": [
+          0.408248290463863,
+          0.5511351921262151
+        ],
+        "7": [
+          0.408248290463863,
+          0.408248290463863
+        ],
+        "8": [
+          0.6546536707079771,
+          0.6546536707079771
+        ]
+      }
+    },
+    {
+      "id": "F2",
+      "group": "席位预订",
+      "title": "可用席位",
+      "fault": 4,
+      "original": "    if guests <= seats:",
+      "code": [
+        "def booking(guests, seats, backup):",
+        "    if guests < 1:",
+        "        return 'invalid'",
+        "    if guests < seats:",
+        "        return 'book'",
+        "    overflow = guests - seats",
+        "    if overflow <= backup:",
+        "        return 'reserve'",
+        "    return 'full'"
+      ],
+      "total": 54,
+      "fail": 6,
+      "lines": {
+        "2": [
+          6,
+          48
+        ],
+        "3": [
+          0,
+          9
+        ],
+        "4": [
+          6,
+          39
+        ],
+        "6": [
+          6,
+          30
+        ],
+        "7": [
+          6,
+          30
+        ],
+        "9": [
+          0,
+          22
+        ],
+        "8": [
+          6,
+          8
+        ],
+        "5": [
+          0,
+          9
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 4,
+          "hi": 4
+        },
+        "Diff": {
+          "lo": 2,
+          "hi": 5
+        },
+        "TieBreak": {
+          "lo": 4,
+          "hi": 4
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 4
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 0c3c214..cce24d1 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def booking(guests, seats, backup):\n-        return \"invalid\"\n+        return 'invalid'\n@@ -5,2 +5,2 @@ def booking(guests, seats, backup):\n-        return \"book\"\n-    overflow = guests + (-seats)\n+        return 'book'\n+    overflow = guests - seats\n",
+      "changed": [
+        3,
+        5,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "4": [
+          0.3651483716701107,
+          0.3651483716701107
+        ],
+        "6": [
+          0.408248290463863,
+          0.5511351921262151
+        ],
+        "7": [
+          0.408248290463863,
+          0.408248290463863
+        ],
+        "8": [
+          0.6546536707079771,
+          0.6546536707079771
+        ]
+      }
+    },
+    {
+      "id": "F3",
+      "group": "席位预订",
+      "title": "候补容量",
+      "fault": 7,
+      "original": "    if overflow <= backup:",
+      "code": [
+        "def booking(guests, seats, backup):",
+        "    if guests < 1:",
+        "        return 'invalid'",
+        "    if guests <= seats:",
+        "        return 'book'",
+        "    overflow = guests - seats",
+        "    if overflow < backup:",
+        "        return 'reserve'",
+        "    return 'full'"
+      ],
+      "total": 54,
+      "fail": 5,
+      "lines": {
+        "2": [
+          5,
+          49
+        ],
+        "3": [
+          0,
+          9
+        ],
+        "4": [
+          5,
+          40
+        ],
+        "6": [
+          5,
+          25
+        ],
+        "7": [
+          5,
+          25
+        ],
+        "9": [
+          5,
+          22
+        ],
+        "8": [
+          0,
+          3
+        ],
+        "5": [
+          0,
+          15
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 3
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 2
+        },
+        "TieBreak": {
+          "lo": 2,
+          "hi": 3
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 2
+        }
+      },
+      "mode": "new",
+      "patch": "diff --git a/old.py b/new.py\nindex 8d89e6f..4ca24c7 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def booking(guests, seats, backup):\n-        return \"invalid\"\n+        return 'invalid'\n@@ -5,3 +5,3 @@ def booking(guests, seats, backup):\n-        return \"book\"\n-    overflow = guests + (-seats)\n-    if overflow <= backup:\n+        return 'book'\n+    overflow = guests - seats\n+    if overflow < backup:\n",
+      "changed": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "scores": {
+        "2": [
+          0.3042903097250923,
+          0.3042903097250923
+        ],
+        "4": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "6": [
+          0.408248290463863,
+          0.5511351921262151
+        ],
+        "7": [
+          0.408248290463863,
+          0.5511351921262151
+        ],
+        "9": [
+          0.4303314829119352,
+          0.4303314829119352
+        ]
+      }
+    },
+    {
+      "id": "F3",
+      "group": "席位预订",
+      "title": "候补容量",
+      "fault": 7,
+      "original": "    if overflow <= backup:",
+      "code": [
+        "def booking(guests, seats, backup):",
+        "    if guests < 1:",
+        "        return 'invalid'",
+        "    if guests <= seats:",
+        "        return 'book'",
+        "    overflow = guests - seats",
+        "    if overflow < backup:",
+        "        return 'reserve'",
+        "    return 'full'"
+      ],
+      "total": 54,
+      "fail": 5,
+      "lines": {
+        "2": [
+          5,
+          49
+        ],
+        "3": [
+          0,
+          9
+        ],
+        "4": [
+          5,
+          40
+        ],
+        "6": [
+          5,
+          25
+        ],
+        "7": [
+          5,
+          25
+        ],
+        "9": [
+          5,
+          22
+        ],
+        "8": [
+          0,
+          3
+        ],
+        "5": [
+          0,
+          15
+        ]
+      },
+      "ranks": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 3
+        },
+        "Diff": {
+          "lo": 2,
+          "hi": 5
+        },
+        "TieBreak": {
+          "lo": 3,
+          "hi": 3
+        },
+        "Hybrid": {
+          "lo": 3,
+          "hi": 3
+        }
+      },
+      "mode": "legacy",
+      "patch": "diff --git a/old.py b/new.py\nindex 801c7d4..4ca24c7 100644\n--- a/old.py\n+++ b/new.py\n@@ -3 +3 @@ def booking(guests, seats, backup):\n-        return \"invalid\"\n+        return 'invalid'\n@@ -5,2 +5,2 @@ def booking(guests, seats, backup):\n-        return \"book\"\n-    overflow = guests + (-seats)\n+        return 'book'\n+    overflow = guests - seats\n",
+      "changed": [
+        3,
+        5,
+        6
+      ],
+      "scores": {
+        "2": [
+          0.3042903097250923,
+          0.3042903097250923
+        ],
+        "4": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "6": [
+          0.408248290463863,
+          0.5511351921262151
+        ],
+        "7": [
+          0.408248290463863,
+          0.408248290463863
+        ],
+        "9": [
+          0.4303314829119352,
+          0.4303314829119352
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "new": {
+      "Ochiai": [
+        0.26296296296296295,
+        0.7055555555555555,
+        0.5265895061728395
+      ],
+      "Diff": [
+        0.3564814814814815,
+        0.9027777777777778,
+        0.6222993827160495
+      ],
+      "TieBreak": [
+        0.2777777777777778,
+        0.7777777777777778,
+        0.5527777777777777
+      ],
+      "Hybrid": [
+        0.3888888888888889,
+        0.9166666666666666,
+        0.6458333333333334
+      ]
+    },
+    "legacy": {
+      "Ochiai": [
+        0.26296296296296295,
+        0.7055555555555555,
+        0.5265895061728395
+      ],
+      "Diff": [
+        0.0,
+        0.3101851851851852,
+        0.27326940035273367
+      ],
+      "TieBreak": [
+        0.2222222222222222,
+        0.5740740740740741,
+        0.4762345679012346
+      ],
+      "Hybrid": [
+        0.2222222222222222,
+        0.5185185185185186,
+        0.4623456790123457
+      ]
+    },
+    "all": {
+      "Ochiai": [
+        0.26296296296296295,
+        0.7055555555555555,
+        0.5265895061728395
+      ],
+      "Diff": [
+        0.17824074074074076,
+        0.6064814814814814,
+        0.4477843915343915
+      ],
+      "TieBreak": [
+        0.25,
+        0.6759259259259259,
+        0.5145061728395062
+      ],
+      "Hybrid": [
+        0.3055555555555556,
+        0.7175925925925926,
+        0.5540895061728395
+      ]
+    }
+  }
+}

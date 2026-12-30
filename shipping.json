@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "id": "订单-9899分",
+      "expected": {
+        "tool": "shipping",
+        "args": {
+          "fee": 800
+        },
+        "missing": []
+      },
+      "baseline": {
+        "tool": "shipping",
+        "args": {
+          "fee": 800
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "original",
+          "start": 6,
+          "lines": [
+            "def original(amount):",
+            "    fee = 0 if amount >= 9900 else 800",
+            "    return {\"tool\":\"shipping\", \"args\":{\"fee\":fee}}"
+          ],
+          "executed": [
+            7,
+            8
+          ]
+        }
+      },
+      "candidate": {
+        "tool": "shipping",
+        "args": {
+          "fee": 800
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "revised",
+          "start": 11,
+          "lines": [
+            "def revised(amount):",
+            "    fee = 0 if amount > 9900 else 800",
+            "    return {\"tool\":\"shipping\", \"args\":{\"fee\":fee}}"
+          ],
+          "executed": [
+            12,
+            13
+          ]
+        }
+      },
+      "binding": "893f041e8682fdcdd9b8492389efb3e526f3a2cb667b0bc0dcf84ea7e9af460f"
+    },
+    {
+      "id": "订单-9900分",
+      "expected": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": []
+      },
+      "baseline": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "original",
+          "start": 6,
+          "lines": [
+            "def original(amount):",
+            "    fee = 0 if amount >= 9900 else 800",
+            "    return {\"tool\":\"shipping\", \"args\":{\"fee\":fee}}"
+          ],
+          "executed": [
+            7,
+            8
+          ]
+        }
+      },
+      "candidate": {
+        "tool": "shipping",
+        "args": {
+          "fee": 800
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "revised",
+          "start": 11,
+          "lines": [
+            "def revised(amount):",
+            "    fee = 0 if amount > 9900 else 800",
+            "    return {\"tool\":\"shipping\", \"args\":{\"fee\":fee}}"
+          ],
+          "executed": [
+            12,
+            13
+          ]
+        }
+      },
+      "binding": "adb57d8d8b7163b89858f54f33d8bb0c7cfde7773c6d1b8cd7e387b0fd5970c3"
+    },
+    {
+      "id": "订单-9901分",
+      "expected": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": []
+      },
+      "baseline": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "original",
+          "start": 6,
+          "lines": [
+            "def original(amount):",
+            "    fee = 0 if amount >= 9900 else 800",
+            "    return {\"tool\":\"shipping\", \"args\":{\"fee\":fee}}"
+          ],
+          "executed": [
+            7,
+            8
+          ]
+        }
+      },
+      "candidate": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "revised",
+          "start": 11,
+          "lines": [
+            "def revised(amount):",
+            "    fee = 0 if amount > 9900 else 800",
+            "    return {\"tool\":\"shipping\", \"args\":{\"fee\":fee}}"
+          ],
+          "executed": [
+            12,
+            13
+          ]
+        }
+      },
+      "binding": "308b5a832ed488a2306c2f8ef08341d51682c786838ea2ae552a362b3a0da75b"
+    }
+  ]
+}

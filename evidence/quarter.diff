@@ -1,0 +1,17 @@
+--- a/app/core/timeparse.py
++++ b/app/core/timeparse.py
+@@ -79,3 +79,3 @@
+ _CLOCK: Final[str] = rf"{_HOUR}\s*[:：]\s*\d{{1,2}}"
+-_POINT: Final[str] = rf"(?:{_CLOCK}|{_HOUR}\s*[点时](?:半|\s*\d{{1,2}}\s*分)?)"
++_POINT: Final[str] = rf"(?:{_CLOCK}|{_HOUR}\s*[点时](?:半|一刻|三刻|\s*\d{{1,2}}\s*分)?)"
+ _PREFIX: Final[str] = (
+@@ -119,3 +119,3 @@
+         return int(hour_text), int(minute_text)
+-    match = re.fullmatch(rf"({_HOUR})\s*[点时](半|\s*(\d{{1,2}})\s*分)?", token)
++    match = re.fullmatch(rf"({_HOUR})\s*[点时](半|一刻|三刻|\s*(\d{{1,2}})\s*分)?", token)
+     if match is None:
+@@ -124,3 +124,3 @@
+     hour = int(numeral) if numeral.isdigit() else CN_NUMBERS[numeral]
+-    minute = 30 if match.group(2) == "半" else int(match.group(3) or 0)
++    minute = {"半": 30, "一刻": 15, "三刻": 45}.get(match.group(2), int(match.group(3) or 0))
+     return hour, minute

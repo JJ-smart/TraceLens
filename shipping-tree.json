@@ -1,0 +1,382 @@
+{
+  "cases": [
+    {
+      "id": "订单-9899分",
+      "expected": {
+        "tool": "shipping",
+        "args": {
+          "fee": 800
+        },
+        "missing": []
+      },
+      "baseline": {
+        "tool": "shipping",
+        "args": {
+          "fee": 800
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "checkout",
+          "start": 26,
+          "lines": [
+            "def checkout(amount, pricing):",
+            "    return {\"tool\": \"shipping\", \"args\": quote(amount, pricing)}"
+          ],
+          "executed": [
+            27
+          ],
+          "children": [
+            {
+              "file": "shipping_demo.py",
+              "function": "quote",
+              "start": 22,
+              "lines": [
+                "def quote(amount, pricing):",
+                "    return {\"fee\": pricing(amount)}"
+              ],
+              "executed": [
+                23
+              ],
+              "called_from": 27,
+              "children": [
+                {
+                  "file": "shipping_demo.py",
+                  "function": "fee",
+                  "start": 7,
+                  "lines": [
+                    "    @staticmethod",
+                    "    def fee(amount):",
+                    "        if amount >= 9900:",
+                    "            return 0",
+                    "        return 800"
+                  ],
+                  "executed": [
+                    9,
+                    11
+                  ],
+                  "called_from": 23
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "tool": "shipping",
+        "args": {
+          "fee": 800
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "checkout",
+          "start": 26,
+          "lines": [
+            "def checkout(amount, pricing):",
+            "    return {\"tool\": \"shipping\", \"args\": quote(amount, pricing)}"
+          ],
+          "executed": [
+            27
+          ],
+          "children": [
+            {
+              "file": "shipping_demo.py",
+              "function": "quote",
+              "start": 22,
+              "lines": [
+                "def quote(amount, pricing):",
+                "    return {\"fee\": pricing(amount)}"
+              ],
+              "executed": [
+                23
+              ],
+              "called_from": 27,
+              "children": [
+                {
+                  "file": "shipping_demo.py",
+                  "function": "fee",
+                  "start": 15,
+                  "lines": [
+                    "    @staticmethod",
+                    "    def fee(amount):",
+                    "        if amount > 9900:",
+                    "            return 0",
+                    "        return 800"
+                  ],
+                  "executed": [
+                    17,
+                    19
+                  ],
+                  "called_from": 23
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "context": "shipping fee for order amount",
+      "binding": "02a5387091d45d7d7cec70663d5ed77861168a9e2452df50cccc91ea184fdf09"
+    },
+    {
+      "id": "订单-9900分",
+      "expected": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": []
+      },
+      "baseline": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "checkout",
+          "start": 26,
+          "lines": [
+            "def checkout(amount, pricing):",
+            "    return {\"tool\": \"shipping\", \"args\": quote(amount, pricing)}"
+          ],
+          "executed": [
+            27
+          ],
+          "children": [
+            {
+              "file": "shipping_demo.py",
+              "function": "quote",
+              "start": 22,
+              "lines": [
+                "def quote(amount, pricing):",
+                "    return {\"fee\": pricing(amount)}"
+              ],
+              "executed": [
+                23
+              ],
+              "called_from": 27,
+              "children": [
+                {
+                  "file": "shipping_demo.py",
+                  "function": "fee",
+                  "start": 7,
+                  "lines": [
+                    "    @staticmethod",
+                    "    def fee(amount):",
+                    "        if amount >= 9900:",
+                    "            return 0",
+                    "        return 800"
+                  ],
+                  "executed": [
+                    9,
+                    10
+                  ],
+                  "called_from": 23
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "tool": "shipping",
+        "args": {
+          "fee": 800
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "checkout",
+          "start": 26,
+          "lines": [
+            "def checkout(amount, pricing):",
+            "    return {\"tool\": \"shipping\", \"args\": quote(amount, pricing)}"
+          ],
+          "executed": [
+            27
+          ],
+          "children": [
+            {
+              "file": "shipping_demo.py",
+              "function": "quote",
+              "start": 22,
+              "lines": [
+                "def quote(amount, pricing):",
+                "    return {\"fee\": pricing(amount)}"
+              ],
+              "executed": [
+                23
+              ],
+              "called_from": 27,
+              "children": [
+                {
+                  "file": "shipping_demo.py",
+                  "function": "fee",
+                  "start": 15,
+                  "lines": [
+                    "    @staticmethod",
+                    "    def fee(amount):",
+                    "        if amount > 9900:",
+                    "            return 0",
+                    "        return 800"
+                  ],
+                  "executed": [
+                    17,
+                    19
+                  ],
+                  "called_from": 23
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "context": "shipping fee for order amount",
+      "binding": "ab3a3666f8cc2051bbe2a2d44811746ea8dc77d0fc8fb71a3f83d437fb5839fa"
+    },
+    {
+      "id": "订单-9901分",
+      "expected": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": []
+      },
+      "baseline": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "checkout",
+          "start": 26,
+          "lines": [
+            "def checkout(amount, pricing):",
+            "    return {\"tool\": \"shipping\", \"args\": quote(amount, pricing)}"
+          ],
+          "executed": [
+            27
+          ],
+          "children": [
+            {
+              "file": "shipping_demo.py",
+              "function": "quote",
+              "start": 22,
+              "lines": [
+                "def quote(amount, pricing):",
+                "    return {\"fee\": pricing(amount)}"
+              ],
+              "executed": [
+                23
+              ],
+              "called_from": 27,
+              "children": [
+                {
+                  "file": "shipping_demo.py",
+                  "function": "fee",
+                  "start": 7,
+                  "lines": [
+                    "    @staticmethod",
+                    "    def fee(amount):",
+                    "        if amount >= 9900:",
+                    "            return 0",
+                    "        return 800"
+                  ],
+                  "executed": [
+                    9,
+                    10
+                  ],
+                  "called_from": 23
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "tool": "shipping",
+        "args": {
+          "fee": 0
+        },
+        "missing": [],
+        "trace": {
+          "rule": null,
+          "merge": null
+        },
+        "source": {
+          "file": "shipping_demo.py",
+          "function": "checkout",
+          "start": 26,
+          "lines": [
+            "def checkout(amount, pricing):",
+            "    return {\"tool\": \"shipping\", \"args\": quote(amount, pricing)}"
+          ],
+          "executed": [
+            27
+          ],
+          "children": [
+            {
+              "file": "shipping_demo.py",
+              "function": "quote",
+              "start": 22,
+              "lines": [
+                "def quote(amount, pricing):",
+                "    return {\"fee\": pricing(amount)}"
+              ],
+              "executed": [
+                23
+              ],
+              "called_from": 27,
+              "children": [
+                {
+                  "file": "shipping_demo.py",
+                  "function": "fee",
+                  "start": 15,
+                  "lines": [
+                    "    @staticmethod",
+                    "    def fee(amount):",
+                    "        if amount > 9900:",
+                    "            return 0",
+                    "        return 800"
+                  ],
+                  "executed": [
+                    17,
+                    18
+                  ],
+                  "called_from": 23
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "context": "shipping fee for order amount",
+      "binding": "5a79ad2442be087342f8f8d0fec10f174f3370d2740f0aa58ca27b55b1cfb425"
+    }
+  ]
+}

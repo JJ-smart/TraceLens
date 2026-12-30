@@ -1,0 +1,3432 @@
+{
+  "rows": [
+    {
+      "id": "H01",
+      "project": "python-humanize/humanize",
+      "package": "src/humanize",
+      "fix": "11e62eeedb8990298c3612af82376dc2344d24f8",
+      "bug": "a0602c70bb6e11322107b51114333bab7adab021",
+      "base": "74dcc60756cdb32dc2694ff1dd1b0694a6451d70",
+      "test": "tests/test_filesize.py",
+      "selector": "test_naturalsize",
+      "title": "小数文件大小的显示",
+      "subject": "Fix regression in naturalsize for float",
+      "total": 68,
+      "fails": 2,
+      "reproduced": true,
+      "labels": [
+        [
+          "humanize/filesize.py",
+          97
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::test_naturalsize[test_args62-1 Bytes]",
+        "test_case.py::test_naturalsize[test_args65-1B]"
+      ],
+      "reason": "",
+      "baseCount": 68,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1,
+          "tied": 1,
+          "relevant": 1,
+          "metrics": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4,
+          "tied": 4,
+          "relevant": 1,
+          "metrics": [
+            0.25,
+            0.75,
+            0.5208333333333333
+          ]
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1,
+          "tied": 1,
+          "relevant": 1,
+          "metrics": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Adaptive": {
+          "lo": 1,
+          "hi": 1,
+          "tied": 1,
+          "relevant": 1,
+          "metrics": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "fresh": 2,
+      "executed": 11,
+      "edits": 4,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "humanize/filesize.py",
+          "line": 78,
+          "changed": false,
+          "failed": 2,
+          "passed": 66,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.171499,
+            "Diff": 0.0,
+            "Hybrid": 0.171499,
+            "Adaptive": 0.171499
+          }
+        },
+        {
+          "file": "humanize/filesize.py",
+          "line": 85,
+          "changed": false,
+          "failed": 2,
+          "passed": 66,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.171499,
+            "Diff": 0.0,
+            "Hybrid": 0.171499,
+            "Adaptive": 0.171499
+          }
+        },
+        {
+          "file": "humanize/filesize.py",
+          "line": 86,
+          "changed": true,
+          "failed": 2,
+          "passed": 66,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.171499,
+            "Diff": 1.0,
+            "Hybrid": 0.231523,
+            "Adaptive": 0.231523
+          }
+        },
+        {
+          "file": "humanize/filesize.py",
+          "line": 89,
+          "changed": true,
+          "failed": 2,
+          "passed": 65,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.172774,
+            "Diff": 1.0,
+            "Hybrid": 0.233244,
+            "Adaptive": 0.233244
+          }
+        },
+        {
+          "file": "humanize/filesize.py",
+          "line": 96,
+          "changed": true,
+          "failed": 2,
+          "passed": 65,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.172774,
+            "Diff": 1.0,
+            "Hybrid": 0.233244,
+            "Adaptive": 0.233244
+          }
+        },
+        {
+          "file": "humanize/filesize.py",
+          "line": 97,
+          "changed": true,
+          "failed": 2,
+          "passed": 3,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.632456,
+            "Diff": 1.0,
+            "Hybrid": 0.853815,
+            "Adaptive": 0.853815
+          }
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "project": "python-humanize/humanize",
+      "package": "src/humanize",
+      "fix": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+      "bug": "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb",
+      "base": "32748c257693cf8ef5429ec04b758f370b3c6532",
+      "test": "tests/test_number.py",
+      "selector": "test_fractional",
+      "title": "分数舍入成整数",
+      "subject": "Fix fractional() emitting degenerate output when the fraction rounds to a whole (#354)",
+      "total": 25,
+      "fails": 5,
+      "reproduced": true,
+      "labels": [
+        [
+          "humanize/number.py",
+          364
+        ],
+        [
+          "humanize/number.py",
+          367
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::test_fractional[0-0]",
+        "test_case.py::test_fractional[0.0-0]",
+        "test_case.py::test_fractional[2.9999999-3]",
+        "test_case.py::test_fractional[0.9999999-1]",
+        "test_case.py::test_fractional[-2.9999999--3]"
+      ],
+      "reason": "",
+      "baseCount": 25,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 7,
+          "tied": 6,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.3333333333333333,
+            0.2654761904761904
+          ]
+        },
+        "Diff": {
+          "lo": 2,
+          "hi": 13,
+          "tied": 12,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.16666666666666666,
+            0.1816778129278129
+          ]
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 7,
+          "tied": 6,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.3333333333333333,
+            0.2654761904761904
+          ]
+        },
+        "Adaptive": {
+          "lo": 2,
+          "hi": 7,
+          "tied": 6,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.3333333333333333,
+            0.2654761904761904
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 13,
+      "edits": 1,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "humanize/number.py",
+          "line": 350,
+          "changed": false,
+          "failed": 5,
+          "passed": 20,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 352,
+          "changed": false,
+          "failed": 5,
+          "passed": 20,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 353,
+          "changed": false,
+          "failed": 5,
+          "passed": 20,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 354,
+          "changed": false,
+          "failed": 5,
+          "passed": 18,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.466252,
+            "Diff": 0.0,
+            "Hybrid": 0.466252,
+            "Adaptive": 0.466252
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 358,
+          "changed": false,
+          "failed": 5,
+          "passed": 13,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.527046,
+            "Diff": 0.0,
+            "Hybrid": 0.527046,
+            "Adaptive": 0.527046
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 360,
+          "changed": false,
+          "failed": 5,
+          "passed": 13,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.527046,
+            "Diff": 0.0,
+            "Hybrid": 0.527046,
+            "Adaptive": 0.527046
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 361,
+          "changed": false,
+          "failed": 5,
+          "passed": 13,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.527046,
+            "Diff": 0.0,
+            "Hybrid": 0.527046,
+            "Adaptive": 0.527046
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 362,
+          "changed": false,
+          "failed": 5,
+          "passed": 13,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.527046,
+            "Diff": 0.0,
+            "Hybrid": 0.527046,
+            "Adaptive": 0.527046
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 364,
+          "changed": false,
+          "failed": 5,
+          "passed": 13,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.527046,
+            "Diff": 0.0,
+            "Hybrid": 0.527046,
+            "Adaptive": 0.527046
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 369,
+          "changed": false,
+          "failed": 5,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.57735,
+            "Diff": 0.0,
+            "Hybrid": 0.57735,
+            "Adaptive": 0.57735
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 377,
+          "changed": true,
+          "failed": 2,
+          "passed": 5,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.338062,
+            "Diff": 1.0,
+            "Hybrid": 0.456383,
+            "Adaptive": 0.338062
+          }
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "project": "python-humanize/humanize",
+      "package": "src/humanize",
+      "fix": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "bug": "f971127ce7e7770d3ff5be05cfc484bdf9302e04",
+      "base": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+      "test": "tests/test_number.py",
+      "selector": "test_intword",
+      "title": "极大数的单位进位",
+      "subject": "Fix `intword()` rounding carry for very large numbers (#346)",
+      "total": 46,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "humanize/number.py",
+          285
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::test_intword_rounding_rollover"
+      ],
+      "reason": "",
+      "baseCount": 46,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 4,
+          "hi": 18,
+          "tied": 15,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.11078498299086534
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 24,
+          "tied": 24,
+          "relevant": 1,
+          "metrics": [
+            0.041666666666666664,
+            0.125,
+            0.1573315907397294
+          ]
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 18,
+          "tied": 15,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.11078498299086534
+          ]
+        },
+        "Adaptive": {
+          "lo": 4,
+          "hi": 18,
+          "tied": 15,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.11078498299086534
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 24,
+      "edits": 0,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "humanize/i18n.py",
+          "line": 54,
+          "changed": false,
+          "failed": 1,
+          "passed": 35,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.166667,
+            "Diff": 0.0,
+            "Hybrid": 0.166667,
+            "Adaptive": 0.166667
+          }
+        },
+        {
+          "file": "humanize/i18n.py",
+          "line": 140,
+          "changed": false,
+          "failed": 1,
+          "passed": 35,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.166667,
+            "Diff": 0.0,
+            "Hybrid": 0.166667,
+            "Adaptive": 0.166667
+          }
+        },
+        {
+          "file": "humanize/i18n.py",
+          "line": 210,
+          "changed": false,
+          "failed": 1,
+          "passed": 35,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.166667,
+            "Diff": 0.0,
+            "Hybrid": 0.166667,
+            "Adaptive": 0.166667
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 258,
+          "changed": false,
+          "failed": 1,
+          "passed": 44,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.149071,
+            "Diff": 0.0,
+            "Hybrid": 0.149071,
+            "Adaptive": 0.149071
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 260,
+          "changed": false,
+          "failed": 1,
+          "passed": 44,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.149071,
+            "Diff": 0.0,
+            "Hybrid": 0.149071,
+            "Adaptive": 0.149071
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 271,
+          "changed": false,
+          "failed": 1,
+          "passed": 32,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.174078,
+            "Diff": 0.0,
+            "Hybrid": 0.174078,
+            "Adaptive": 0.174078
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 285,
+          "changed": false,
+          "failed": 1,
+          "passed": 35,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.166667,
+            "Diff": 0.0,
+            "Hybrid": 0.166667,
+            "Adaptive": 0.166667
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 287,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 288,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "project": "python-humanize/humanize",
+      "package": "src/humanize",
+      "fix": "e46732ed235019682b7bfc6c44443e247b332e95",
+      "bug": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "base": "15eb4cc132ed21d5e0135715fc98df3c104604f4",
+      "test": "tests/test_number.py",
+      "selector": "test_metric",
+      "title": "计量单位进位后有效位数",
+      "subject": "Fix `metric()` showing an extra significant digit on rounding carry (#359)",
+      "total": 69,
+      "fails": 5,
+      "reproduced": true,
+      "labels": [
+        [
+          "humanize/number.py",
+          553
+        ],
+        [
+          "humanize/number.py",
+          554
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::test_metric[[9999]-10.0 k]",
+        "test_case.py::test_metric[[99999]-100 k]",
+        "test_case.py::test_metric[[9.99999]-10.0]",
+        "test_case.py::test_metric[[-9999]--10.0 k]",
+        "test_case.py::test_metric[[9.999, '', 2]-10]"
+      ],
+      "reason": "",
+      "baseCount": 69,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 9,
+          "tied": 8,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.25,
+            0.22862103174603174
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 6,
+          "tied": 6,
+          "relevant": 1,
+          "metrics": [
+            0.16666666666666666,
+            0.5,
+            0.4083333333333334
+          ]
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 5,
+          "tied": 5,
+          "relevant": 1,
+          "metrics": [
+            0.2,
+            0.6000000000000001,
+            0.45666666666666667
+          ]
+        },
+        "Adaptive": {
+          "lo": 2,
+          "hi": 9,
+          "tied": 8,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.25,
+            0.22862103174603174
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 17,
+      "edits": 6,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "humanize/number.py",
+          "line": 545,
+          "changed": true,
+          "failed": 5,
+          "passed": 60,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.27735,
+            "Diff": 1.0,
+            "Hybrid": 0.374423,
+            "Adaptive": 0.27735
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 550,
+          "changed": true,
+          "failed": 5,
+          "passed": 58,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.281718,
+            "Diff": 1.0,
+            "Hybrid": 0.380319,
+            "Adaptive": 0.281718
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 551,
+          "changed": true,
+          "failed": 5,
+          "passed": 58,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.281718,
+            "Diff": 1.0,
+            "Hybrid": 0.380319,
+            "Adaptive": 0.281718
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 552,
+          "changed": true,
+          "failed": 5,
+          "passed": 58,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.281718,
+            "Diff": 1.0,
+            "Hybrid": 0.380319,
+            "Adaptive": 0.281718
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 553,
+          "changed": true,
+          "failed": 5,
+          "passed": 58,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.281718,
+            "Diff": 1.0,
+            "Hybrid": 0.380319,
+            "Adaptive": 0.281718
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 560,
+          "changed": false,
+          "failed": 3,
+          "passed": 17,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.3,
+            "Diff": 0.0,
+            "Hybrid": 0.3,
+            "Adaptive": 0.3
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 565,
+          "changed": true,
+          "failed": 5,
+          "passed": 58,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.281718,
+            "Diff": 1.0,
+            "Hybrid": 0.380319,
+            "Adaptive": 0.281718
+          }
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "project": "python-humanize/humanize",
+      "package": "src/humanize",
+      "fix": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+      "bug": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+      "base": "e87f2e25660d3af2ea553ea8dc63bff99652bc94",
+      "test": "tests/test_number.py",
+      "selector": "test_metric",
+      "title": "跨 SI 前缀的舍入",
+      "subject": "Carry `metric()` to the next SI prefix when rounding reaches 1000 (#328)",
+      "total": 63,
+      "fails": 4,
+      "reproduced": true,
+      "labels": [
+        [
+          "humanize/number.py",
+          546
+        ],
+        [
+          "humanize/number.py",
+          553
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::test_metric[[999.9, 'V']-1.00 kV]",
+        "test_case.py::test_metric[[999.99, 'V']-1.00 kV]",
+        "test_case.py::test_metric[[999999, 'V']-1.00 MV]",
+        "test_case.py::test_metric[[0.0009999, 'V']-1.00 mV]"
+      ],
+      "reason": "",
+      "baseCount": 63,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 2,
+          "hi": 5,
+          "tied": 5,
+          "relevant": 2,
+          "metrics": [
+            0,
+            0.7,
+            0.37
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 13,
+          "tied": 14,
+          "relevant": 2,
+          "metrics": [
+            0.14285714285714285,
+            0.39560439560439564,
+            0.3463942040865117
+          ]
+        },
+        "Hybrid": {
+          "lo": 2,
+          "hi": 5,
+          "tied": 5,
+          "relevant": 2,
+          "metrics": [
+            0,
+            0.7,
+            0.37
+          ]
+        },
+        "Adaptive": {
+          "lo": 2,
+          "hi": 5,
+          "tied": 5,
+          "relevant": 2,
+          "metrics": [
+            0,
+            0.7,
+            0.37
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 14,
+      "edits": 0,
+      "covered": 2,
+      "locations": [
+        {
+          "file": "humanize/number.py",
+          "line": 537,
+          "changed": false,
+          "failed": 4,
+          "passed": 59,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.251976,
+            "Diff": 0.0,
+            "Hybrid": 0.251976,
+            "Adaptive": 0.251976
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 539,
+          "changed": false,
+          "failed": 4,
+          "passed": 59,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.251976,
+            "Diff": 0.0,
+            "Hybrid": 0.251976,
+            "Adaptive": 0.251976
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 541,
+          "changed": false,
+          "failed": 4,
+          "passed": 55,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.260378,
+            "Diff": 0.0,
+            "Hybrid": 0.260378,
+            "Adaptive": 0.260378
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 543,
+          "changed": false,
+          "failed": 4,
+          "passed": 55,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.260378,
+            "Diff": 0.0,
+            "Hybrid": 0.260378,
+            "Adaptive": 0.260378
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 546,
+          "changed": false,
+          "failed": 4,
+          "passed": 53,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.264906,
+            "Diff": 0.0,
+            "Hybrid": 0.264906,
+            "Adaptive": 0.264906
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 547,
+          "changed": false,
+          "failed": 4,
+          "passed": 53,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.264906,
+            "Diff": 0.0,
+            "Hybrid": 0.264906,
+            "Adaptive": 0.264906
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 553,
+          "changed": false,
+          "failed": 4,
+          "passed": 53,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.264906,
+            "Diff": 0.0,
+            "Hybrid": 0.264906,
+            "Adaptive": 0.264906
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 554,
+          "changed": false,
+          "failed": 4,
+          "passed": 53,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.264906,
+            "Diff": 0.0,
+            "Hybrid": 0.264906,
+            "Adaptive": 0.264906
+          }
+        },
+        {
+          "file": "humanize/number.py",
+          "line": 557,
+          "changed": false,
+          "failed": 4,
+          "passed": 29,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.348155,
+            "Diff": 0.0,
+            "Hybrid": 0.348155,
+            "Adaptive": 0.348155
+          }
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "project": "python-humanize/humanize",
+      "package": "src/humanize",
+      "fix": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+      "bug": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+      "base": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+      "test": "tests/test_filesize.py",
+      "selector": "test_naturalsize",
+      "title": "文件单位边界进位",
+      "subject": "Fix `naturalsize()` rounding rollover at unit boundaries (#329)",
+      "total": 76,
+      "fails": 6,
+      "reproduced": true,
+      "labels": [],
+      "failed_tests": [
+        "test_case.py::test_naturalsize[test_args70-1.0 MB]",
+        "test_case.py::test_naturalsize[test_args71-1.0 GB]",
+        "test_case.py::test_naturalsize[test_args72-1.0 TB]",
+        "test_case.py::test_naturalsize[test_args73-1.0 MiB]",
+        "test_case.py::test_naturalsize[test_args74-1.0 GiB]",
+        "test_case.py::test_naturalsize[test_args75-1.0M]"
+      ],
+      "reason": "旧侧无可执行替换行",
+      "baseCount": 76,
+      "fixedFailures": 0
+    },
+    {
+      "id": "H07",
+      "project": "python-humanize/humanize",
+      "package": "src/humanize",
+      "fix": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "bug": "14965a74953eb5119859975e7c452a04b481cdae",
+      "base": "0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb",
+      "test": "tests/test_number.py",
+      "selector": "test_intcomma",
+      "title": "大整数千位分隔",
+      "subject": "Fix intcomma overflow for large Python integers (#392)",
+      "total": 36,
+      "fails": 2,
+      "reproduced": true,
+      "labels": [],
+      "failed_tests": [
+        "test_case.py::test_intcomma_large_integer[1]",
+        "test_case.py::test_intcomma_large_integer[-1]"
+      ],
+      "reason": "旧侧无可执行替换行",
+      "baseCount": 36,
+      "fixedFailures": 0
+    },
+    {
+      "id": "M01",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "71e070b35d8c136484e91189719c2a4eccd36fc3",
+      "bug": "81c21a8db1c922260cd673841257fb9b112c1318",
+      "base": "3a259350f28cd17f09b4f0af21c6ebc03cf725cf",
+      "test": "tests/test_more.py",
+      "selector": "AllUniqueTests",
+      "title": "假值键函数被忽略",
+      "subject": "fix: honour a falsey key in all_unique",
+      "total": 6,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "more_itertools/more.py",
+          4282
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::AllUniqueTests::test_falsey_key_is_honoured"
+      ],
+      "reason": "",
+      "baseCount": 6,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 3,
+          "hi": 9,
+          "tied": 7,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.14285714285714285,
+            0.18985260770975054
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 9,
+          "tied": 9,
+          "relevant": 1,
+          "metrics": [
+            0.1111111111111111,
+            0.3333333333333333,
+            0.3143298059964726
+          ]
+        },
+        "Hybrid": {
+          "lo": 3,
+          "hi": 9,
+          "tied": 7,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.14285714285714285,
+            0.18985260770975054
+          ]
+        },
+        "Adaptive": {
+          "lo": 3,
+          "hi": 9,
+          "tied": 7,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0.14285714285714285,
+            0.18985260770975054
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 9,
+      "edits": 0,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "more_itertools/more.py",
+          "line": 4278,
+          "changed": false,
+          "failed": 1,
+          "passed": 5,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4279,
+          "changed": false,
+          "failed": 1,
+          "passed": 5,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4280,
+          "changed": false,
+          "failed": 1,
+          "passed": 5,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4281,
+          "changed": false,
+          "failed": 1,
+          "passed": 5,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4282,
+          "changed": false,
+          "failed": 1,
+          "passed": 5,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4286,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4291,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+      "bug": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+      "base": "7ff676d95968fb0a85f2527056c575cba039303c",
+      "test": "tests/test_more.py",
+      "selector": "BucketTests",
+      "title": "假值校验器被忽略",
+      "subject": "fix: honour a falsey validator in bucket (#1308)",
+      "total": 10,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "more_itertools/more.py",
+          1185
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::BucketTests::test_falsey_validator_is_honoured"
+      ],
+      "reason": "",
+      "baseCount": 10,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 11,
+          "hi": 21,
+          "tied": 11,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.0651264046176796
+          ]
+        },
+        "Diff": {
+          "lo": 4,
+          "hi": 21,
+          "tied": 18,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.10066807619052201
+          ]
+        },
+        "Hybrid": {
+          "lo": 12,
+          "hi": 21,
+          "tied": 10,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.06254813598853846
+          ]
+        },
+        "Adaptive": {
+          "lo": 11,
+          "hi": 21,
+          "tied": 11,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.0651264046176796
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 21,
+      "edits": 3,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "more_itertools/more.py",
+          "line": 1182,
+          "changed": false,
+          "failed": 1,
+          "passed": 9,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.316228,
+            "Diff": 0.0,
+            "Hybrid": 0.316228,
+            "Adaptive": 0.316228
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1183,
+          "changed": false,
+          "failed": 1,
+          "passed": 9,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.316228,
+            "Diff": 0.0,
+            "Hybrid": 0.316228,
+            "Adaptive": 0.316228
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1185,
+          "changed": false,
+          "failed": 1,
+          "passed": 9,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.316228,
+            "Diff": 0.0,
+            "Hybrid": 0.316228,
+            "Adaptive": 0.316228
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1209,
+          "changed": true,
+          "failed": 1,
+          "passed": 9,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.316228,
+            "Diff": 1.0,
+            "Hybrid": 0.426907,
+            "Adaptive": 0.316228
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1217,
+          "changed": false,
+          "failed": 1,
+          "passed": 8,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.333333,
+            "Diff": 0.0,
+            "Hybrid": 0.333333,
+            "Adaptive": 0.333333
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1221,
+          "changed": true,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 1.0,
+            "Hybrid": 0.603738,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1222,
+          "changed": true,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 1.0,
+            "Hybrid": 0.603738,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1223,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1224,
+          "changed": false,
+          "failed": 1,
+          "passed": 3,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 0.0,
+            "Hybrid": 0.5,
+            "Adaptive": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "af341af7fd98bd77246930eed7260ee64f83201e",
+      "bug": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+      "base": "8a9dd135ea32301e9eaf6f179384db464aeee6b6",
+      "test": "tests/test_more.py",
+      "selector": "ReplaceTests",
+      "title": "空序列替换产生填充值",
+      "subject": "Fix replace() leaking a padding value for an empty iterable",
+      "total": 10,
+      "fails": 2,
+      "reproduced": true,
+      "labels": [
+        [
+          "more_itertools/more.py",
+          3487
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::ReplaceTests::test_empty_iterable_window_size",
+        "test_case.py::ReplaceTests::test_empty_iterable_window_size_match"
+      ],
+      "reason": "",
+      "baseCount": 10,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 4,
+          "hi": 16,
+          "tied": 13,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.11903043537658922
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 26,
+          "tied": 26,
+          "relevant": 1,
+          "metrics": [
+            0.038461538461538464,
+            0.11538461538461539,
+            0.14824691216211708
+          ]
+        },
+        "Hybrid": {
+          "lo": 4,
+          "hi": 16,
+          "tied": 13,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.11903043537658922
+          ]
+        },
+        "Adaptive": {
+          "lo": 4,
+          "hi": 16,
+          "tied": 13,
+          "relevant": 1,
+          "metrics": [
+            0,
+            0,
+            0.11903043537658922
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 26,
+      "edits": 0,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "more_itertools/more.py",
+          "line": 1054,
+          "changed": false,
+          "failed": 2,
+          "passed": 7,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.471405,
+            "Diff": 0.0,
+            "Hybrid": 0.471405,
+            "Adaptive": 0.471405
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1056,
+          "changed": false,
+          "failed": 2,
+          "passed": 7,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.471405,
+            "Diff": 0.0,
+            "Hybrid": 0.471405,
+            "Adaptive": 0.471405
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1059,
+          "changed": false,
+          "failed": 2,
+          "passed": 7,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.471405,
+            "Diff": 0.0,
+            "Hybrid": 0.471405,
+            "Adaptive": 0.471405
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1062,
+          "changed": false,
+          "failed": 2,
+          "passed": 7,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.471405,
+            "Diff": 0.0,
+            "Hybrid": 0.471405,
+            "Adaptive": 0.471405
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1065,
+          "changed": false,
+          "failed": 2,
+          "passed": 7,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.471405,
+            "Diff": 0.0,
+            "Hybrid": 0.471405,
+            "Adaptive": 0.471405
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1066,
+          "changed": false,
+          "failed": 1,
+          "passed": 0,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 0.0,
+            "Hybrid": 0.707107,
+            "Adaptive": 0.707107
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1068,
+          "changed": false,
+          "failed": 2,
+          "passed": 0,
+          "gold": false,
+          "scores": {
+            "Ochiai": 1.0,
+            "Diff": 0.0,
+            "Hybrid": 1.0,
+            "Adaptive": 1.0
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 1069,
+          "changed": false,
+          "failed": 2,
+          "passed": 0,
+          "gold": false,
+          "scores": {
+            "Ochiai": 1.0,
+            "Diff": 0.0,
+            "Hybrid": 1.0,
+            "Adaptive": 1.0
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 3487,
+          "changed": false,
+          "failed": 2,
+          "passed": 7,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.471405,
+            "Diff": 0.0,
+            "Hybrid": 0.471405,
+            "Adaptive": 0.471405
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "edb3346f835ca917efbfda5e2d6664ab952da369",
+      "bug": "247e15b3a489d5805375c95dfa79486c9bd0eb1b",
+      "base": "e1c36c297359dd6790f9c37f93b828b0fabbae7f",
+      "test": "tests/test_more.py",
+      "selector": "NumericRangeTests",
+      "title": "空范围反向迭代",
+      "subject": "Fix empty ranges in numeric_range.__reversed__",
+      "total": 19,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "more_itertools/more.py",
+          2406
+        ],
+        [
+          "more_itertools/more.py",
+          2407
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::NumericRangeTests::test_empty_reversed"
+      ],
+      "reason": "",
+      "baseCount": 19,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 3,
+          "tied": 4,
+          "relevant": 2,
+          "metrics": [
+            0.5,
+            0.9999999999999999,
+            0.7222222222222222
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 21,
+          "tied": 22,
+          "relevant": 2,
+          "metrics": [
+            0.09090909090909091,
+            0.2597402597402597,
+            0.25626792859212144
+          ]
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 3,
+          "tied": 4,
+          "relevant": 2,
+          "metrics": [
+            0.5,
+            0.9999999999999999,
+            0.7222222222222222
+          ]
+        },
+        "Adaptive": {
+          "lo": 1,
+          "hi": 3,
+          "tied": 4,
+          "relevant": 2,
+          "metrics": [
+            0.5,
+            0.9999999999999999,
+            0.7222222222222222
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 22,
+      "edits": 0,
+      "covered": 2,
+      "locations": [
+        {
+          "file": "more_itertools/more.py",
+          "line": 2290,
+          "changed": false,
+          "failed": 1,
+          "passed": 18,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.229416,
+            "Diff": 0.0,
+            "Hybrid": 0.229416,
+            "Adaptive": 0.229416
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2291,
+          "changed": false,
+          "failed": 1,
+          "passed": 18,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.229416,
+            "Diff": 0.0,
+            "Hybrid": 0.229416,
+            "Adaptive": 0.229416
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2292,
+          "changed": false,
+          "failed": 1,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.301511,
+            "Diff": 0.0,
+            "Hybrid": 0.301511,
+            "Adaptive": 0.301511
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2293,
+          "changed": false,
+          "failed": 1,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.301511,
+            "Diff": 0.0,
+            "Hybrid": 0.301511,
+            "Adaptive": 0.301511
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2294,
+          "changed": false,
+          "failed": 1,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.301511,
+            "Diff": 0.0,
+            "Hybrid": 0.301511,
+            "Adaptive": 0.301511
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2389,
+          "changed": false,
+          "failed": 1,
+          "passed": 2,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.57735,
+            "Diff": 0.0,
+            "Hybrid": 0.57735,
+            "Adaptive": 0.57735
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2405,
+          "changed": false,
+          "failed": 1,
+          "passed": 1,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 0.0,
+            "Hybrid": 0.707107,
+            "Adaptive": 0.707107
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2406,
+          "changed": false,
+          "failed": 1,
+          "passed": 1,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 0.0,
+            "Hybrid": 0.707107,
+            "Adaptive": 0.707107
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2407,
+          "changed": false,
+          "failed": 1,
+          "passed": 1,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 0.0,
+            "Hybrid": 0.707107,
+            "Adaptive": 0.707107
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 2432,
+          "changed": false,
+          "failed": 1,
+          "passed": 1,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 0.0,
+            "Hybrid": 0.707107,
+            "Adaptive": 0.707107
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "adeda34bd11ff636f5f19238cf422a73e1455483",
+      "bug": "f75535b5ed95394a3a24c1495e1f8508a06d56ab",
+      "base": "89172166167a5323c19ecb45fee49f191ea49bcd",
+      "test": "tests/test_more.py",
+      "selector": "ExactlyNTests",
+      "title": "负数计数判断",
+      "subject": "Fix bug for negative inputs to exactly_n(). Optimize code.",
+      "total": 3,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "more_itertools/more.py",
+          3083
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::ExactlyNTests::test_false"
+      ],
+      "reason": "",
+      "baseCount": 3,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 2,
+          "tied": 2,
+          "relevant": 1,
+          "metrics": [
+            0.5,
+            1.0,
+            0.75
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 2,
+          "tied": 2,
+          "relevant": 1,
+          "metrics": [
+            0.5,
+            1.0,
+            0.75
+          ]
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 2,
+          "tied": 2,
+          "relevant": 1,
+          "metrics": [
+            0.5,
+            1.0,
+            0.75
+          ]
+        },
+        "Adaptive": {
+          "lo": 1,
+          "hi": 2,
+          "tied": 2,
+          "relevant": 1,
+          "metrics": [
+            0.5,
+            1.0,
+            0.75
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 2,
+      "edits": 0,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "more_itertools/more.py",
+          "line": 531,
+          "changed": false,
+          "failed": 1,
+          "passed": 2,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.57735,
+            "Diff": 0.0,
+            "Hybrid": 0.57735,
+            "Adaptive": 0.57735
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 3083,
+          "changed": false,
+          "failed": 1,
+          "passed": 2,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.57735,
+            "Diff": 0.0,
+            "Hybrid": 0.57735,
+            "Adaptive": 0.57735
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "62411c1618493f94b16901746c34e72ad415061e",
+      "bug": "c0465331cbc0d882cd7dce5c0bd19aaf46dfb968",
+      "base": "2f1a50b0764c7be972e7c08b50829727bd6201dc",
+      "test": "tests/test_more.py",
+      "selector": "SpyTests",
+      "title": "修改预览影响后续迭代",
+      "subject": "Fix spy to make returned iterable immutable",
+      "total": 5,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "more_itertools/more.py",
+          935
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::SpyTests::test_immutable"
+      ],
+      "reason": "",
+      "baseCount": 5,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 4,
+          "tied": 4,
+          "relevant": 1,
+          "metrics": [
+            0.25,
+            0.75,
+            0.5208333333333333
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 4,
+          "tied": 4,
+          "relevant": 1,
+          "metrics": [
+            0.25,
+            0.75,
+            0.5208333333333333
+          ]
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 4,
+          "tied": 4,
+          "relevant": 1,
+          "metrics": [
+            0.25,
+            0.75,
+            0.5208333333333333
+          ]
+        },
+        "Adaptive": {
+          "lo": 1,
+          "hi": 4,
+          "tied": 4,
+          "relevant": 1,
+          "metrics": [
+            0.25,
+            0.75,
+            0.5208333333333333
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 4,
+      "edits": 0,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "more_itertools/more.py",
+          "line": 932,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 933,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 935,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "more_itertools/recipes.py",
+          "line": 71,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+      "bug": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+      "base": "b363d6b82c7082db647bd350560fca5e1d724a16",
+      "test": "tests/test_more.py",
+      "selector": "OneTests or OnlyTests",
+      "title": "自定义异常被替换",
+      "subject": "Fix one()/only() dropping a falsy user-supplied exception",
+      "total": 12,
+      "fails": 4,
+      "reproduced": true,
+      "labels": [
+        [
+          "more_itertools/more.py",
+          661
+        ],
+        [
+          "more_itertools/more.py",
+          665
+        ],
+        [
+          "more_itertools/more.py",
+          667
+        ],
+        [
+          "more_itertools/more.py",
+          3684
+        ],
+        [
+          "more_itertools/more.py",
+          3688
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::OneTests::test_falsy_custom_exception",
+        "test_case.py::OneTests::test_too_long_does_not_evaluate_repr",
+        "test_case.py::OnlyTests::test_falsy_custom_exception",
+        "test_case.py::OnlyTests::test_too_long_does_not_evaluate_repr"
+      ],
+      "reason": "",
+      "baseCount": 12,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 9,
+          "hi": 10,
+          "tied": 3,
+          "relevant": 2,
+          "metrics": [
+            0,
+            0,
+            0.1074074074074074
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 11,
+          "tied": 14,
+          "relevant": 4,
+          "metrics": [
+            0.2857142857142857,
+            0.6703296703296703,
+            0.515719633901452
+          ]
+        },
+        "Hybrid": {
+          "lo": 9,
+          "hi": 10,
+          "tied": 3,
+          "relevant": 2,
+          "metrics": [
+            0,
+            0,
+            0.1074074074074074
+          ]
+        },
+        "Adaptive": {
+          "lo": 9,
+          "hi": 10,
+          "tied": 3,
+          "relevant": 2,
+          "metrics": [
+            0,
+            0,
+            0.1074074074074074
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 14,
+      "edits": 0,
+      "covered": 4,
+      "locations": [
+        {
+          "file": "more_itertools/more.py",
+          "line": 658,
+          "changed": false,
+          "failed": 2,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 659,
+          "changed": false,
+          "failed": 2,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 660,
+          "changed": false,
+          "failed": 2,
+          "passed": 3,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.447214,
+            "Diff": 0.0,
+            "Hybrid": 0.447214,
+            "Adaptive": 0.447214
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 661,
+          "changed": false,
+          "failed": 1,
+          "passed": 2,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.288675,
+            "Diff": 0.0,
+            "Hybrid": 0.288675,
+            "Adaptive": 0.288675
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 662,
+          "changed": false,
+          "failed": 2,
+          "passed": 2,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 0.0,
+            "Hybrid": 0.5,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 665,
+          "changed": false,
+          "failed": 1,
+          "passed": 2,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.288675,
+            "Diff": 0.0,
+            "Hybrid": 0.288675,
+            "Adaptive": 0.288675
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 3681,
+          "changed": false,
+          "failed": 2,
+          "passed": 4,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 3684,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.223607,
+            "Diff": 0.0,
+            "Hybrid": 0.223607,
+            "Adaptive": 0.223607
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 3688,
+          "changed": false,
+          "failed": 1,
+          "passed": 4,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.223607,
+            "Diff": 0.0,
+            "Hybrid": 0.223607,
+            "Adaptive": 0.223607
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "06f31819121eb0620d3165fda73a44cbf71b140d",
+      "bug": "def2d821c0a15ede86578660e7dc48e44bad9579",
+      "base": "8fa3b81c8dd90c3b3f6648add2228aaaebb42884",
+      "test": "tests/test_more.py",
+      "selector": "NthCombinationWithReplacementTests",
+      "title": "可重复组合索引限制",
+      "subject": "Simplify nth_combination_with_replacement. Fix incorrect exception.",
+      "total": 4,
+      "fails": 2,
+      "reproduced": true,
+      "labels": [
+        [
+          "more_itertools/more.py",
+          4276
+        ],
+        [
+          "more_itertools/more.py",
+          4279
+        ],
+        [
+          "more_itertools/more.py",
+          4284
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::NthCombinationWithReplacementTests::test_basic",
+        "test_case.py::NthCombinationWithReplacementTests::test_invalid_index"
+      ],
+      "reason": "",
+      "baseCount": 4,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 3,
+          "tied": 4,
+          "relevant": 2,
+          "metrics": [
+            0.5,
+            0.9999999999999999,
+            0.7222222222222222
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 20,
+          "tied": 22,
+          "relevant": 3,
+          "metrics": [
+            0.13636363636363635,
+            0.37077922077922076,
+            0.3286219875325912
+          ]
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 3,
+          "tied": 4,
+          "relevant": 2,
+          "metrics": [
+            0.5,
+            0.9999999999999999,
+            0.7222222222222222
+          ]
+        },
+        "Adaptive": {
+          "lo": 1,
+          "hi": 3,
+          "tied": 4,
+          "relevant": 2,
+          "metrics": [
+            0.5,
+            0.9999999999999999,
+            0.7222222222222222
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 22,
+      "edits": 0,
+      "covered": 3,
+      "locations": [
+        {
+          "file": "more_itertools/more.py",
+          "line": 4274,
+          "changed": false,
+          "failed": 2,
+          "passed": 2,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 0.0,
+            "Hybrid": 0.707107,
+            "Adaptive": 0.707107
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4275,
+          "changed": false,
+          "failed": 2,
+          "passed": 2,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 0.0,
+            "Hybrid": 0.707107,
+            "Adaptive": 0.707107
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4276,
+          "changed": false,
+          "failed": 2,
+          "passed": 2,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 0.0,
+            "Hybrid": 0.707107,
+            "Adaptive": 0.707107
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4277,
+          "changed": false,
+          "failed": 2,
+          "passed": 1,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.816497,
+            "Diff": 0.0,
+            "Hybrid": 0.816497,
+            "Adaptive": 0.816497
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4279,
+          "changed": false,
+          "failed": 2,
+          "passed": 1,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.816497,
+            "Diff": 0.0,
+            "Hybrid": 0.816497,
+            "Adaptive": 0.816497
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4281,
+          "changed": false,
+          "failed": 2,
+          "passed": 1,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.816497,
+            "Diff": 0.0,
+            "Hybrid": 0.816497,
+            "Adaptive": 0.816497
+          }
+        },
+        {
+          "file": "more_itertools/more.py",
+          "line": 4284,
+          "changed": false,
+          "failed": 2,
+          "passed": 1,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.816497,
+            "Diff": 0.0,
+            "Hybrid": 0.816497,
+            "Adaptive": 0.816497
+          }
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "fix": "f51a53bfd2fe9504063a33ef5f4a73e30d82d0e2",
+      "bug": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+      "base": "5ea81c48727f9906879e30b352772bc3869c4e88",
+      "test": "tests/test_more.py",
+      "selector": "InterleaveEvenlyTests",
+      "title": "交错合并空输入",
+      "subject": "fix: handle empty interleave_evenly input",
+      "total": 11,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [],
+      "failed_tests": [
+        "test_case.py::InterleaveEvenlyTests::test_no_iterables"
+      ],
+      "reason": "旧侧无可执行替换行",
+      "baseCount": 11,
+      "fixedFailures": 0
+    },
+    {
+      "id": "I01",
+      "project": "jpvanhal/inflection",
+      "package": "inflection",
+      "fix": "f06593039c0675f8c44b7981ffe0d707062e29ae",
+      "bug": "adf22ed832507f43c07aa53e0d92342f89dd7b49",
+      "base": "14dea3779f323bfd0a262679443e2fe6bc292cb5",
+      "test": "test_inflection.py",
+      "selector": "camelize",
+      "title": "空串转小驼峰",
+      "subject": "fix: handle empty strings in lowercase camelize",
+      "total": 8,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "inflection/__init__.py",
+          171
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::test_camelize_empty_string[False]"
+      ],
+      "reason": "",
+      "baseCount": 8,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 1,
+          "tied": 1,
+          "relevant": 1,
+          "metrics": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 2,
+          "tied": 2,
+          "relevant": 1,
+          "metrics": [
+            0.5,
+            1.0,
+            0.75
+          ]
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 1,
+          "tied": 1,
+          "relevant": 1,
+          "metrics": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Adaptive": {
+          "lo": 1,
+          "hi": 1,
+          "tied": 1,
+          "relevant": 1,
+          "metrics": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 2,
+      "edits": 2,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "inflection/__init__.py",
+          "line": 168,
+          "changed": true,
+          "failed": 1,
+          "passed": 7,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.353553,
+            "Diff": 1.0,
+            "Hybrid": 0.477297,
+            "Adaptive": 0.353553
+          }
+        },
+        {
+          "file": "inflection/__init__.py",
+          "line": 171,
+          "changed": true,
+          "failed": 1,
+          "passed": 1,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.707107,
+            "Diff": 1.0,
+            "Hybrid": 0.954594,
+            "Adaptive": 0.707107
+          }
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "project": "jpvanhal/inflection",
+      "package": "inflection",
+      "fix": "9060778b40dfbb160f31ea5fb856699ff31130e3",
+      "bug": "f1db1b3b7298dc1acb777b4a03f23eaccb130235",
+      "base": "e5fd209d7b08735937f64591e8cca507dd2112c8",
+      "test": "test_inflection.py",
+      "selector": "titleize and not linear",
+      "title": "标题中的序数后缀",
+      "subject": "Preserve ordinal suffixes when titleizing text (#81)",
+      "total": 20,
+      "fails": 6,
+      "reproduced": true,
+      "labels": [
+        [
+          "inflection/__init__.py",
+          378
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::test_titleize[2ND PART-2nd Part]",
+        "test_case.py::test_titleize[1st place-1st Place]",
+        "test_case.py::test_titleize[the_23RD_day-The 23rd Day]",
+        "test_case.py::test_titleize[42Nd_street-42nd Street]",
+        "test_case.py::test_titleize[100TH BIRTHDAY-100th Birthday]",
+        "test_case.py::test_titleize[21STCentury-21st Century]"
+      ],
+      "reason": "",
+      "baseCount": 20,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 13,
+          "tied": 13,
+          "relevant": 1,
+          "metrics": [
+            0.07692307692307693,
+            0.23076923076923078,
+            0.24462567347182732
+          ]
+        },
+        "Diff": {
+          "lo": 1,
+          "hi": 13,
+          "tied": 13,
+          "relevant": 1,
+          "metrics": [
+            0.07692307692307693,
+            0.23076923076923078,
+            0.24462567347182732
+          ]
+        },
+        "Hybrid": {
+          "lo": 1,
+          "hi": 13,
+          "tied": 13,
+          "relevant": 1,
+          "metrics": [
+            0.07692307692307693,
+            0.23076923076923078,
+            0.24462567347182732
+          ]
+        },
+        "Adaptive": {
+          "lo": 1,
+          "hi": 13,
+          "tied": 13,
+          "relevant": 1,
+          "metrics": [
+            0.07692307692307693,
+            0.23076923076923078,
+            0.24462567347182732
+          ]
+        }
+      },
+      "fresh": 1,
+      "executed": 13,
+      "edits": 13,
+      "covered": 1,
+      "locations": [
+        {
+          "file": "inflection/__init__.py",
+          "line": 203,
+          "changed": true,
+          "failed": 6,
+          "passed": 14,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.547723,
+            "Diff": 1.0,
+            "Hybrid": 0.739425,
+            "Adaptive": 0.579673
+          }
+        },
+        {
+          "file": "inflection/__init__.py",
+          "line": 204,
+          "changed": true,
+          "failed": 6,
+          "passed": 14,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.547723,
+            "Diff": 1.0,
+            "Hybrid": 0.739425,
+            "Adaptive": 0.579673
+          }
+        },
+        {
+          "file": "inflection/__init__.py",
+          "line": 205,
+          "changed": true,
+          "failed": 6,
+          "passed": 14,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.547723,
+            "Diff": 1.0,
+            "Hybrid": 0.739425,
+            "Adaptive": 0.579673
+          }
+        },
+        {
+          "file": "inflection/__init__.py",
+          "line": 206,
+          "changed": true,
+          "failed": 6,
+          "passed": 14,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.547723,
+            "Diff": 1.0,
+            "Hybrid": 0.739425,
+            "Adaptive": 0.579673
+          }
+        },
+        {
+          "file": "inflection/__init__.py",
+          "line": 207,
+          "changed": true,
+          "failed": 6,
+          "passed": 14,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.547723,
+            "Diff": 1.0,
+            "Hybrid": 0.739425,
+            "Adaptive": 0.579673
+          }
+        },
+        {
+          "file": "inflection/__init__.py",
+          "line": 378,
+          "changed": true,
+          "failed": 6,
+          "passed": 14,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.547723,
+            "Diff": 1.0,
+            "Hybrid": 0.739425,
+            "Adaptive": 0.579673
+          }
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "project": "jpvanhal/inflection",
+      "package": "inflection",
+      "fix": "e32443bb7dc1ba91a15336b5baab908d25f4b93a",
+      "bug": "1969b3a06a9ff06d023863e388cf8af01978d297",
+      "base": "d423963afeec77ec9ad97b701d852bd73303bdef",
+      "test": "test_inflection.py",
+      "selector": "titleize",
+      "title": "非 ASCII 标题大小写",
+      "subject": "Fix titleize() capitalizing only words starting A-Z",
+      "total": 12,
+      "fails": 2,
+      "reproduced": true,
+      "labels": [
+        [
+          "inflection.py",
+          373
+        ],
+        [
+          "inflection.py",
+          375
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::test_titleize[ana \\xedndia-Ana \\xcdndia]",
+        "test_case.py::test_titleize[Ana \\xcdndia-Ana \\xcdndia]"
+      ],
+      "reason": "",
+      "baseCount": 12,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 1,
+          "hi": 12,
+          "tied": 13,
+          "relevant": 2,
+          "metrics": [
+            0.15384615384615385,
+            0.4230769230769231,
+            0.3633556258556258
+          ]
+        },
+        "Diff": {
+          "lo": 3,
+          "hi": 12,
+          "tied": 11,
+          "relevant": 2,
+          "metrics": [
+            0,
+            0.18181818181818182,
+            0.19712252394070578
+          ]
+        },
+        "Hybrid": {
+          "lo": 3,
+          "hi": 12,
+          "tied": 11,
+          "relevant": 2,
+          "metrics": [
+            0,
+            0.18181818181818182,
+            0.19712252394070578
+          ]
+        },
+        "Adaptive": {
+          "lo": 1,
+          "hi": 12,
+          "tied": 13,
+          "relevant": 2,
+          "metrics": [
+            0.15384615384615385,
+            0.4230769230769231,
+            0.3633556258556258
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 13,
+      "edits": 2,
+      "covered": 2,
+      "locations": [
+        {
+          "file": "inflection.py",
+          "line": 197,
+          "changed": false,
+          "failed": 2,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "inflection.py",
+          "line": 198,
+          "changed": false,
+          "failed": 2,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "inflection.py",
+          "line": 199,
+          "changed": true,
+          "failed": 2,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 1.0,
+            "Hybrid": 0.551135,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "inflection.py",
+          "line": 200,
+          "changed": true,
+          "failed": 2,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 1.0,
+            "Hybrid": 0.551135,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "inflection.py",
+          "line": 201,
+          "changed": false,
+          "failed": 2,
+          "passed": 10,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "inflection.py",
+          "line": 373,
+          "changed": false,
+          "failed": 2,
+          "passed": 10,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        },
+        {
+          "file": "inflection.py",
+          "line": 375,
+          "changed": false,
+          "failed": 2,
+          "passed": 10,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.408248,
+            "Diff": 0.0,
+            "Hybrid": 0.408248,
+            "Adaptive": 0.408248
+          }
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "project": "dbader/schedule",
+      "package": "schedule",
+      "fix": "4a3b1a491608182094611926124fe266919c30c4",
+      "bug": "62ec5a6c4e2b0d27ff27c0f8773d71878550aad4",
+      "base": "5aaed06d5867cfe783eeea0651e2e7a57241e5d5",
+      "test": "test_schedule.py",
+      "selector": "test_at_time",
+      "title": "每日任务的时间格式",
+      "subject": "Fix the re pattern of the 'days' (#506)",
+      "total": 3,
+      "fails": 0,
+      "reproduced": false,
+      "labels": [
+        [
+          "schedule/__init__.py",
+          484
+        ]
+      ],
+      "failed_tests": [],
+      "reason": "无红转绿；历史测试不兼容",
+      "baseCount": 0,
+      "fixedFailures": 0
+    },
+    {
+      "id": "S02",
+      "project": "dbader/schedule",
+      "package": "schedule",
+      "fix": "90bfdf3557efb2f260070730e692cda1a7c2e373",
+      "bug": "170b63afc58af0456f40b139199272caa3a99d99",
+      "base": "03648aca95775cc32f674876babf6bddbfc78750",
+      "test": "test_schedule.py",
+      "selector": "to_string or repr",
+      "title": "无名称任务的文本显示",
+      "subject": "Fix str of job when there is no __name__ (#430)",
+      "total": 6,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "schedule/__init__.py",
+          234
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::SchedulerTests::test_to_string_functools_partial_job_func"
+      ],
+      "reason": "历史测试不兼容",
+      "baseCount": 0,
+      "fixedFailures": 0
+    },
+    {
+      "id": "S03",
+      "project": "dbader/schedule",
+      "package": "schedule",
+      "fix": "0c2c14ba0bdd14202a96f5a944ef35eacb2a7a53",
+      "bug": "89c63d2f07465a1850b2650400542998edc37902",
+      "base": "7fe227c1cfedef94195db5202234cd748b857c2e",
+      "test": "test_schedule.py",
+      "selector": "to_string or repr",
+      "title": "随机时间范围显示",
+      "subject": "Fix repr for random intervals.",
+      "total": 4,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [
+        [
+          "schedule/__init__.py",
+          214
+        ],
+        [
+          "schedule/__init__.py",
+          215
+        ],
+        [
+          "schedule/__init__.py",
+          216
+        ],
+        [
+          "schedule/__init__.py",
+          217
+        ]
+      ],
+      "failed_tests": [
+        "test_case.py::SchedulerTests::test_time_range_repr"
+      ],
+      "reason": "",
+      "baseCount": 4,
+      "fixedFailures": 0,
+      "results": {
+        "Ochiai": {
+          "lo": 6,
+          "hi": 48,
+          "tied": 46,
+          "relevant": 4,
+          "metrics": [
+            0,
+            0,
+            0.08737343814715573
+          ]
+        },
+        "Diff": {
+          "lo": 15,
+          "hi": 48,
+          "tied": 37,
+          "relevant": 4,
+          "metrics": [
+            0,
+            0,
+            0.049256805512148186
+          ]
+        },
+        "Hybrid": {
+          "lo": 16,
+          "hi": 48,
+          "tied": 36,
+          "relevant": 4,
+          "metrics": [
+            0,
+            0,
+            0.04714651931160048
+          ]
+        },
+        "Adaptive": {
+          "lo": 6,
+          "hi": 48,
+          "tied": 46,
+          "relevant": 4,
+          "metrics": [
+            0,
+            0,
+            0.08737343814715573
+          ]
+        }
+      },
+      "fresh": 0,
+      "executed": 51,
+      "edits": 14,
+      "covered": 4,
+      "locations": [
+        {
+          "file": "schedule/__init__.py",
+          "line": 104,
+          "changed": true,
+          "failed": 1,
+          "passed": 3,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 1.0,
+            "Hybrid": 0.675,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 105,
+          "changed": true,
+          "failed": 1,
+          "passed": 3,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 1.0,
+            "Hybrid": 0.675,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 127,
+          "changed": true,
+          "failed": 1,
+          "passed": 3,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 1.0,
+            "Hybrid": 0.675,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 174,
+          "changed": true,
+          "failed": 1,
+          "passed": 3,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 1.0,
+            "Hybrid": 0.675,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 182,
+          "changed": true,
+          "failed": 1,
+          "passed": 3,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 1.0,
+            "Hybrid": 0.675,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 200,
+          "changed": false,
+          "failed": 1,
+          "passed": 2,
+          "gold": false,
+          "scores": {
+            "Ochiai": 0.57735,
+            "Diff": 0.0,
+            "Hybrid": 0.57735,
+            "Adaptive": 0.57735
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 214,
+          "changed": false,
+          "failed": 1,
+          "passed": 3,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 0.0,
+            "Hybrid": 0.5,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 215,
+          "changed": false,
+          "failed": 1,
+          "passed": 3,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 0.0,
+            "Hybrid": 0.5,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 216,
+          "changed": false,
+          "failed": 1,
+          "passed": 3,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 0.0,
+            "Hybrid": 0.5,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 217,
+          "changed": false,
+          "failed": 1,
+          "passed": 3,
+          "gold": true,
+          "scores": {
+            "Ochiai": 0.5,
+            "Diff": 0.0,
+            "Hybrid": 0.5,
+            "Adaptive": 0.5
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 356,
+          "changed": true,
+          "failed": 1,
+          "passed": 0,
+          "gold": false,
+          "scores": {
+            "Ochiai": 1.0,
+            "Diff": 1.0,
+            "Hybrid": 1.35,
+            "Adaptive": 1.0
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 357,
+          "changed": true,
+          "failed": 1,
+          "passed": 0,
+          "gold": false,
+          "scores": {
+            "Ochiai": 1.0,
+            "Diff": 1.0,
+            "Hybrid": 1.35,
+            "Adaptive": 1.0
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 408,
+          "changed": true,
+          "failed": 1,
+          "passed": 0,
+          "gold": false,
+          "scores": {
+            "Ochiai": 1.0,
+            "Diff": 1.0,
+            "Hybrid": 1.35,
+            "Adaptive": 1.0
+          }
+        },
+        {
+          "file": "schedule/__init__.py",
+          "line": 409,
+          "changed": true,
+          "failed": 1,
+          "passed": 0,
+          "gold": false,
+          "scores": {
+            "Ochiai": 1.0,
+            "Diff": 1.0,
+            "Hybrid": 1.35,
+            "Adaptive": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "project": "dbader/schedule",
+      "package": "schedule",
+      "fix": "1dab2d43acb6920dfa4c112a4b1c1f92e22f57f2",
+      "bug": "b3e75d28134c51bae3a37793b8b5ca52353c9753",
+      "base": "aaadb4df3de92e037bf93b6a0ca4079bd9c444b8",
+      "test": "test_schedule.py",
+      "selector": "test_at_time",
+      "title": "每小时任务的分钟与秒",
+      "subject": "Fix hour.at('MM:SS') parsing bug (#290)",
+      "total": 3,
+      "fails": 1,
+      "reproduced": true,
+      "labels": [],
+      "failed_tests": [
+        "test_case.py::SchedulerTests::test_at_time_hour"
+      ],
+      "reason": "历史测试不兼容；旧侧无可执行替换行",
+      "baseCount": 0,
+      "fixedFailures": 0
+    }
+  ],
+  "summary": {
+    "all": {
+      "Ochiai": [
+        0.2341628959276018,
+        0.4605903900021547,
+        0.4039371515045236
+      ],
+      "Diff": [
+        0.15239254209842445,
+        0.40290738673091614,
+        0.3406037032384712
+      ],
+      "Hybrid": [
+        0.23687782805429863,
+        0.46698693463399343,
+        0.40505523065399524
+      ],
+      "Adaptive": [
+        0.2341628959276018,
+        0.4605903900021547,
+        0.4039371515045236
+      ]
+    },
+    "single": {
+      "Ochiai": [
+        0.3141025641025641,
+        0.4581807081807082,
+        0.44447260416667167
+      ],
+      "Diff": [
+        0.1964624881291548,
+        0.4782763532763533,
+        0.389652080580815
+      ],
+      "Hybrid": [
+        0.3141025641025641,
+        0.4581807081807082,
+        0.44418612987454487
+      ],
+      "Adaptive": [
+        0.3141025641025641,
+        0.4581807081807082,
+        0.44447260416667167
+      ]
+    },
+    "fresh": {
+      "Ochiai": [
+        0.5384615384615384,
+        0.6153846153846154,
+        0.6223128367359136
+      ],
+      "Diff": [
+        0.16346153846153846,
+        0.4903846153846154,
+        0.3827295034025803
+      ],
+      "Hybrid": [
+        0.5384615384615384,
+        0.6153846153846154,
+        0.6223128367359136
+      ],
+      "Adaptive": [
+        0.5384615384615384,
+        0.6153846153846154,
+        0.6223128367359136
+      ]
+    }
+  }
+}

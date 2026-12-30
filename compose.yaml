@@ -1,0 +1,16 @@
+services:
+  tracelens:
+    build: .
+    ports:
+      - "127.0.0.1:${TRACELENS_PORT:-18086}:18084"
+    volumes:
+      - history:/app/local
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  history:

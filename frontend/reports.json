@@ -1,0 +1,157 @@
+{
+  "Q01": {
+    "status": "改善",
+    "overrides": false,
+    "changed": [
+      "end",
+      "start"
+    ],
+    "checks": [
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "Q02": {
+    "status": "保持正确",
+    "overrides": false,
+    "changed": [],
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "ai": {
+      "status": "保持正确",
+      "reason": "两版均输出周三14:00-16:15，与expected及规则一致，未出现时间偏差或错误。",
+      "check": "可再用含跨小时/半点的时段说法（如两点半到四点一刻）回归验证range解析。",
+      "citations": [
+        "app/core/router.py:245",
+        "app/core/llm_router.py:315"
+      ]
+    },
+    "model": "deepseek-flash"
+  },
+  "Q03": {
+    "status": "退步",
+    "overrides": true,
+    "changed": [
+      "end"
+    ],
+    "checks": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "ai": {
+      "status": "退步",
+      "reason": "expected结束时间为16:15，candidate误取为16:00，把“四点一刻”识别错；baseline与model均正确。",
+      "check": "核实TIME_RANGE_RE对“四点一刻”的解析，并检查规则合并是否覆盖了正确结束时间。",
+      "citations": [
+        "app/core/router.py:242",
+        "app/core/llm_router.py:204"
+      ]
+    },
+    "model": "deepseek-flash"
+  },
+  "Q04": {
+    "status": "保持正确",
+    "overrides": false,
+    "changed": [],
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "Q05": {
+    "status": "退步",
+    "overrides": true,
+    "changed": [
+      "end"
+    ],
+    "checks": [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "Q06": {
+    "status": "保持正确",
+    "overrides": false,
+    "changed": [],
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "Q07": {
+    "status": "改善",
+    "overrides": true,
+    "changed": [
+      "end",
+      "start"
+    ],
+    "checks": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "ai": {
+      "status": "改善",
+      "reason": "baseline给出周三14:00-16:00，与期望12:00-18:00不符；candidate改为12:00-18:00，与expected一致，属修复。",
+      "check": "再用多个时间表达抽查周三课程时间，确认12:00-18:00不是偶发命中，并核对是否有真实课表数据来源。",
+      "citations": [
+        "app/core/llm_router.py:315",
+        "app/core/llm_router.py:204"
+      ]
+    },
+    "model": "deepseek-flash"
+  },
+  "Q08": {
+    "status": "退步",
+    "overrides": true,
+    "changed": [
+      "end"
+    ],
+    "checks": [
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "Q09": {
+    "status": "退步",
+    "overrides": true,
+    "changed": [
+      "end",
+      "start"
+    ],
+    "checks": [
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "Q10": {
+    "status": "保持正确",
+    "overrides": false,
+    "changed": [],
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

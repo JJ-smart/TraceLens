@@ -1,0 +1,149 @@
+{
+  "schema": "tracelens-local-1",
+  "project": "parcel-demo",
+  "base": "4712c6bfeaf82666835fe92b2cf52b6f7852aacd",
+  "head": "8d3124c7e46db0e1d5cf5361d4fd4edee603653e",
+  "changes": {
+    "shop.py": [
+      {
+        "before": [
+          2,
+          2
+        ],
+        "after": [
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "fallback": [],
+  "verified": true,
+  "cases": [
+    {
+      "id": "test_shop.py::test_credits[100]",
+      "baseline": "passed",
+      "selected": false,
+      "result": null,
+      "audit": "passed",
+      "hits": [],
+      "error": null
+    },
+    {
+      "id": "test_shop.py::test_credits[300]",
+      "baseline": "passed",
+      "selected": false,
+      "result": null,
+      "audit": "passed",
+      "hits": [],
+      "error": null
+    },
+    {
+      "id": "test_shop.py::test_credits[500]",
+      "baseline": "passed",
+      "selected": false,
+      "result": null,
+      "audit": "passed",
+      "hits": [],
+      "error": null
+    },
+    {
+      "id": "test_shop.py::test_delivery[9899-800]",
+      "baseline": "passed",
+      "selected": true,
+      "result": "passed",
+      "audit": "passed",
+      "hits": [
+        [
+          "shop.py",
+          2
+        ]
+      ],
+      "error": null
+    },
+    {
+      "id": "test_shop.py::test_delivery[9900-0]",
+      "baseline": "passed",
+      "selected": true,
+      "result": "failed",
+      "audit": "failed",
+      "hits": [
+        [
+          "shop.py",
+          2
+        ]
+      ],
+      "error": "AssertionError"
+    },
+    {
+      "id": "test_shop.py::test_delivery[9901-0]",
+      "baseline": "passed",
+      "selected": true,
+      "result": "passed",
+      "audit": "passed",
+      "hits": [
+        [
+          "shop.py",
+          2
+        ]
+      ],
+      "error": null
+    }
+  ],
+  "ranking": [
+    {
+      "file": "shop.py",
+      "line": 2,
+      "changed": true,
+      "scores": {
+        "Ochiai": 0.57735026919,
+        "Adaptive": 0.779422863406,
+        "Text": 0.779422863406,
+        "Graph": 0.830047863406,
+        "Fusion": 0.830047863406
+      },
+      "semantic": 0.0,
+      "graph": 0.259808,
+      "coverage": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "shop.py",
+      "line": 4,
+      "changed": false,
+      "scores": {
+        "Ochiai": 0.707106781187,
+        "Adaptive": 0.707106781187,
+        "Text": 0.707106781187,
+        "Graph": 0.753034713864,
+        "Fusion": 0.753034713864
+      },
+      "semantic": 0.0,
+      "graph": 0.259808,
+      "coverage": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "shop.py",
+      "line": 7,
+      "changed": false,
+      "scores": {
+        "Ochiai": 0.57735026919,
+        "Adaptive": 0.57735026919,
+        "Text": 0.57735026919,
+        "Graph": 0.63985026919,
+        "Fusion": 0.63985026919
+      },
+      "semantic": 0.0,
+      "graph": 0.433013,
+      "coverage": [
+        1,
+        2
+      ]
+    }
+  ]
+}
